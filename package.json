@@ -1,0 +1,7 @@
+{
+  "name": "dashboard-kmtek",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard KMTek — IoT Device Mapping & Management System"
+}
