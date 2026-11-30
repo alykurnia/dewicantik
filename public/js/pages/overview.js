@@ -185,7 +185,7 @@ window.IoTPages.overview = (() => {
     // Init Overview Map
     const mapEl = document.getElementById('overview-map');
     const activeDevices = devices.filter(d => d.is_active);
-    mapInstance = IoTMap.createDeviceMap(mapEl, { zoom: 5 });
+    mapInstance = IoTMap.createDeviceMap(mapEl, { zoom: 5, showLayerToggle: true });
     mapInstance.setDevices(activeDevices);
     if (activeDevices.length) setTimeout(() => mapInstance.fitAll(), 120);
 

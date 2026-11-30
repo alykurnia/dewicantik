@@ -8,7 +8,7 @@ window.IoTPages.map = (() => {
     category: 'all',
     status: 'all',
     showInactive: false,
-    layer: 'osm'
+    layer: null
   };
   let sidePanelOpen = true;
   let mobileSheetOpen = false;
@@ -53,6 +53,7 @@ window.IoTPages.map = (() => {
   function render(container) {
     const esc = IoTState.escapeHtml;
     const categories = IoTState.state.categories;
+    if (!filters.layer) filters.layer = IoTState.state.settings.mapDefaultLayer || 'osm';
     const filtered = getFilteredDevices();
 
     const online = filtered.filter(d => d.status === 'Online').length;
@@ -85,11 +86,11 @@ window.IoTPages.map = (() => {
                   <i data-lucide="scan" class="w-3.5 h-3.5 text-[#2563EB]"></i>
                   <span class="hidden sm:inline">Fit All</span>
                 </button>
-                <select id="map-layer-select" class="px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 shadow-md text-xs font-semibold focus:outline-none">
-                  <option value="osm" ${filters.layer === 'osm' ? 'selected' : ''}>OpenStreetMap</option>
-                  <option value="carto" ${filters.layer === 'carto' ? 'selected' : ''}>Clean Vector</option>
-                  <option value="satellite" ${filters.layer === 'satellite' ? 'selected' : ''}>Satellite</option>
-                </select>
+                <div id="map-layer-toggle" class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-md p-1 flex items-center gap-1">
+                  <button type="button" data-layer="osm" class="map-layer-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${filters.layer === 'osm' ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">Peta</button>
+                  <button type="button" data-layer="satellite" class="map-layer-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${filters.layer === 'satellite' ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">Satelit</button>
+                  <button type="button" data-layer="carto" class="map-layer-btn hidden sm:inline-block px-2.5 py-1 rounded-lg text-xs font-semibold transition ${filters.layer === 'carto' ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">Vector</button>
+                </div>
                 <button id="map-toggle-panel-btn" class="hidden lg:inline-flex px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 shadow-md text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 items-center gap-1.5 transition">
                   <i data-lucide="panel-right" class="w-3.5 h-3.5 text-[#2563EB]"></i>
                   <span>Device List</span>
@@ -242,7 +243,16 @@ window.IoTPages.map = (() => {
     document.getElementById('map-cat-filter').addEventListener('change', (e) => { filters.category = e.target.value; applyFilterUpdates(); });
     document.getElementById('map-status-filter').addEventListener('change', (e) => { filters.status = e.target.value; applyFilterUpdates(); });
     document.getElementById('map-show-inactive').addEventListener('change', (e) => { filters.showInactive = e.target.checked; applyFilterUpdates(); });
-    document.getElementById('map-layer-select').addEventListener('change', (e) => { filters.layer = e.target.value; mapInstance.setLayer(filters.layer); });
+    container.querySelectorAll('.map-layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.layer = btn.getAttribute('data-layer');
+        mapInstance.setLayer(filters.layer);
+        container.querySelectorAll('.map-layer-btn').forEach(b => {
+          const active = b.getAttribute('data-layer') === filters.layer;
+          b.className = `map-layer-btn ${b.getAttribute('data-layer') === 'carto' ? 'hidden sm:inline-block ' : ''}px-2.5 py-1 rounded-lg text-xs font-semibold transition ${active ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+        });
+      });
+    });
     document.getElementById('map-fit-btn').addEventListener('click', () => mapInstance.fitAll());
 
     document.getElementById('map-toggle-panel-btn').addEventListener('click', () => {

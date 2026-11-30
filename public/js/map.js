@@ -3,10 +3,15 @@ window.IoTMap = (() => {
   function getTileLayer(layerKey) {
     const isDark = document.documentElement.classList.contains('dark');
     if (layerKey === 'satellite') {
-      return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      const imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles &copy; Esri',
         maxZoom: 19
       });
+      const labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        opacity: 0.85
+      });
+      return L.layerGroup([imagery, labels]);
     }
     if (layerKey === 'carto') {
       const style = isDark ? 'dark_all' : 'light_all';
@@ -20,6 +25,56 @@ window.IoTMap = (() => {
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19
     });
+  }
+
+  function attachLayerToggle(map, initialKey, onChange) {
+    let activeKey = initialKey || 'osm';
+    let currentLayer = getTileLayer(activeKey).addTo(map);
+
+    const applyDark = () => {
+      const pane = map.getPane('tilePane');
+      if (!pane) return;
+      if (activeKey === 'osm') pane.classList.add('osm-dark-filter');
+      else pane.classList.remove('osm-dark-filter');
+    };
+    applyDark();
+
+    const setLayer = (key) => {
+      activeKey = key;
+      if (currentLayer) map.removeLayer(currentLayer);
+      currentLayer = getTileLayer(key).addTo(map);
+      applyDark();
+      if (onChange) onChange(key);
+    };
+
+    const ctrl = L.control({ position: 'bottomleft' });
+    ctrl.onAdd = () => {
+      const div = L.DomUtil.create('div', 'leaflet-bar bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-md p-1 flex items-center gap-1');
+      div.style.borderWidth = '1px';
+      L.DomEvent.disableClickPropagation(div);
+      L.DomEvent.disableScrollPropagation(div);
+
+      const renderButtons = () => {
+        div.innerHTML = [
+          { key: 'osm', label: 'Peta' },
+          { key: 'satellite', label: 'Satelit' }
+        ].map(opt => {
+          const isAct = activeKey === opt.key;
+          return `<button type="button" data-layer="${opt.key}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isAct ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${opt.label}</button>`;
+        }).join('');
+        div.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setLayer(btn.getAttribute('data-layer'));
+            renderButtons();
+          });
+        });
+      };
+      renderButtons();
+      return div;
+    };
+    ctrl.addTo(map);
+
+    return { setLayer, applyDark, getLayer: () => activeKey };
   }
 
   function createStatusIcon(status) {
@@ -151,6 +206,34 @@ window.IoTMap = (() => {
       if (tileLayer) map.removeLayer(tileLayer);
       tileLayer = getTileLayer(layerKey).addTo(map);
       applyDarkTileClass();
+      if (options.onLayerChange) options.onLayerChange(layerKey);
+    }
+
+    if (options.showLayerToggle) {
+      const ctrl = L.control({ position: 'bottomleft' });
+      ctrl.onAdd = () => {
+        const div = L.DomUtil.create('div', 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-md p-1 flex items-center gap-1');
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
+        const renderBtns = () => {
+          div.innerHTML = [
+            { key: 'osm', label: 'Peta' },
+            { key: 'satellite', label: 'Satelit' }
+          ].map(opt => {
+            const isAct = currentLayerKey === opt.key;
+            return `<button type="button" data-layer="${opt.key}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isAct ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${opt.label}</button>`;
+          }).join('');
+          div.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+              setLayer(btn.getAttribute('data-layer'));
+              renderBtns();
+            });
+          });
+        };
+        renderBtns();
+        return div;
+      };
+      ctrl.addTo(map);
     }
 
     function setDevices(devices) {
@@ -222,6 +305,7 @@ window.IoTMap = (() => {
   return {
     createDeviceMap,
     createStatusIcon,
+    attachLayerToggle,
     searchLocation,
     closeAllPopups
   };

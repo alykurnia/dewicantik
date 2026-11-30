@@ -201,7 +201,7 @@ window.IoTPages.deviceDetail = (() => {
 
       // Map Preview
       const mapEl = document.getElementById('detail-map-preview');
-      mapInstance = IoTMap.createDeviceMap(mapEl, { center: [d.latitude, d.longitude], zoom: 13, cluster: false });
+      mapInstance = IoTMap.createDeviceMap(mapEl, { center: [d.latitude, d.longitude], zoom: 13, cluster: false, showLayerToggle: true });
       mapInstance.setDevices([d]);
 
       // Telemetry Chart (auto-detect numeric fields)

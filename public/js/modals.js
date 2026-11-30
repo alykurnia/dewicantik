@@ -156,7 +156,7 @@ window.IoTModals = (() => {
     // Initialize Coordinate Picker Map
     const pickerEl = document.getElementById('picker-map-container');
     const pickerMap = L.map(pickerEl, { center: [initLat, initLng], zoom: existing ? 13 : 6 });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(pickerMap);
+    IoTMap.attachLayerToggle(pickerMap, IoTState.state.settings.mapDefaultLayer || 'osm');
     let pickerMarker = L.marker([initLat, initLng], { draggable: true }).addTo(pickerMap);
 
     const latInput = document.getElementById('dev-form-lat');
