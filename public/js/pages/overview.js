@@ -33,7 +33,7 @@ window.IoTPages.overview = (() => {
           </div>
           <div class="flex items-center gap-2.5 text-xs text-[#64748B] dark:text-slate-400">
             <i data-lucide="clock" class="w-4 h-4"></i>
-            <span>Last Updated: <strong class="font-mono text-[#0F172A] dark:text-white">${IoTState.formatTime(new Date().toISOString())}</strong></span>
+            <span>Last Updated: <strong id="ov-last-updated" class="font-mono text-[#0F172A] dark:text-white">${IoTState.formatTime(new Date().toISOString())}</strong></span>
             <a href="#map" class="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-[#0F172A] dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition">
               <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#2563EB]"></i>
               Open Full Map
@@ -48,7 +48,7 @@ window.IoTPages.overview = (() => {
               <span>Total Devices</span>
               <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] flex items-center justify-center"><i data-lucide="cpu" class="w-4 h-4"></i></span>
             </div>
-            <div class="font-display font-bold text-2xl text-[#0F172A] dark:text-white">${total}</div>
+            <div id="ov-stat-total" class="font-display font-bold text-2xl text-[#0F172A] dark:text-white">${total}</div>
             <div class="text-[11px] text-[#64748B] mt-1">${categories.length} categories configured</div>
           </div>
 
@@ -57,7 +57,7 @@ window.IoTPages.overview = (() => {
               <span>Online Devices</span>
               <span class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-[#16A34A] flex items-center justify-center"><i data-lucide="wifi" class="w-4 h-4"></i></span>
             </div>
-            <div class="font-display font-bold text-2xl text-[#16A34A]">${online}</div>
+            <div id="ov-stat-online" class="font-display font-bold text-2xl text-[#16A34A]">${online}</div>
             <div class="text-[11px] text-[#64748B] mt-1">${total ? Math.round((online / total) * 100) : 0}% of fleet active</div>
           </div>
 
@@ -66,7 +66,7 @@ window.IoTPages.overview = (() => {
               <span>Warning</span>
               <span class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-[#EAB308] flex items-center justify-center"><i data-lucide="alert-triangle" class="w-4 h-4"></i></span>
             </div>
-            <div class="font-display font-bold text-2xl text-[#EAB308]">${warning}</div>
+            <div id="ov-stat-warning" class="font-display font-bold text-2xl text-[#EAB308]">${warning}</div>
             <div class="text-[11px] text-[#64748B] mt-1">Active with alerts</div>
           </div>
 
@@ -75,7 +75,7 @@ window.IoTPages.overview = (() => {
               <span>Offline Devices</span>
               <span class="w-7 h-7 rounded-lg bg-red-50 dark:bg-red-950/60 text-[#DC2626] flex items-center justify-center"><i data-lucide="wifi-off" class="w-4 h-4"></i></span>
             </div>
-            <div class="font-display font-bold text-2xl text-[#DC2626]">${offline}</div>
+            <div id="ov-stat-offline" class="font-display font-bold text-2xl text-[#DC2626]">${offline}</div>
             <div class="text-[11px] text-[#64748B] mt-1">Timeout &gt; ${IoTState.state.settings.offlineTimeoutSeconds}s</div>
           </div>
 
@@ -84,7 +84,7 @@ window.IoTPages.overview = (() => {
               <span>Unknown</span>
               <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#64748B] flex items-center justify-center"><i data-lucide="help-circle" class="w-4 h-4"></i></span>
             </div>
-            <div class="font-display font-bold text-2xl text-[#64748B] dark:text-slate-300">${unknown}</div>
+            <div id="ov-stat-unknown" class="font-display font-bold text-2xl text-[#64748B] dark:text-slate-300">${unknown}</div>
             <div class="text-[11px] text-[#64748B] mt-1">Awaiting first payload</div>
           </div>
         </div>
@@ -240,8 +240,16 @@ window.IoTPages.overview = (() => {
 
   function refreshDevices() {
     if (!mapInstance) return;
-    const activeDevices = IoTState.state.devices.filter(d => d.is_active);
+    const devs = IoTState.state.devices;
+    const activeDevices = devs.filter(d => d.is_active);
     mapInstance.setDevices(activeDevices);
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('ov-stat-total', devs.length);
+    setTxt('ov-stat-online', devs.filter(d => d.status === 'Online').length);
+    setTxt('ov-stat-warning', devs.filter(d => d.status === 'Warning').length);
+    setTxt('ov-stat-offline', devs.filter(d => d.status === 'Offline').length);
+    setTxt('ov-stat-unknown', devs.filter(d => d.status === 'Unknown').length);
+    setTxt('ov-last-updated', IoTState.formatTime(new Date().toISOString()));
   }
 
   function destroy() {

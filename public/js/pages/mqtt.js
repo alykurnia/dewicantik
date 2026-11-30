@@ -127,13 +127,19 @@ window.IoTPages.mqtt = (() => {
         </div>
 
         <!-- Broker Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div id="mqtt-broker-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${brokers.map(b => {
-            const isConn = b.status === 'connected';
+            const liveSt = IoTMqttClient.getLiveState(b.id);
+            const isConn = liveSt === 'connected';
+            const isTrying = liveSt === 'connecting';
+            const subTopics = IoTMqttClient.getTopicsForBroker(b.id);
             const statusCls = isConn
               ? 'bg-emerald-50 dark:bg-emerald-950/50 text-[#16A34A] border-emerald-200 dark:border-emerald-800'
+              : isTrying
+              ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-[#EAB308] border-amber-200 dark:border-amber-800'
               : 'bg-red-50 dark:bg-red-950/50 text-[#DC2626] border-red-200 dark:border-red-800';
-            const dotCls = isConn ? 'bg-[#16A34A]' : 'bg-[#DC2626]';
+            const dotCls = isConn ? 'bg-[#16A34A] animate-pulse' : isTrying ? 'bg-[#EAB308] animate-pulse' : 'bg-[#DC2626]';
+            const label = isConn ? `WebSocket Live (${subTopics.length} topic)` : isTrying ? 'Connecting...' : 'Disconnected';
             return `
               <div class="bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
                 <div class="flex items-start justify-between gap-3">
@@ -146,7 +152,7 @@ window.IoTPages.mqtt = (() => {
                   </div>
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusCls}">
                     <span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>
-                    ${isConn ? 'Connected' : 'Disconnected'}
+                    ${label}
                   </span>
                 </div>
 
@@ -155,15 +161,22 @@ window.IoTPages.mqtt = (() => {
                   <div><span class="text-[#64748B]">Username:</span> <span class="font-mono font-medium">${esc(b.username || 'Anonymous')}</span></div>
                   <div><span class="text-[#64748B]">Credentials:</span> <span class="font-medium">${b.has_password ? 'Encrypted (Hidden)' : 'None'}</span></div>
                   <div><span class="text-[#64748B]">Active:</span> <span class="font-medium">${b.is_active ? 'Yes' : 'No'}</span></div>
+                  <div class="col-span-2 pt-1.5 border-t border-[#E2E8F0] dark:border-slate-700/60">
+                    <span class="text-[#64748B]">Subscribed Topics:</span>
+                    <div class="font-mono text-[11px] text-[#2563EB] dark:text-blue-400 mt-0.5 break-all">
+                      ${subTopics.length ? subTopics.map(t => esc(t)).join(', ') : '<span class="text-[#64748B]">No active Subscribe topics</span>'}
+                    </div>
+                  </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2E8F0] dark:border-slate-800">
                   <button type="button" class="brk-test-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800" data-id="${esc(b.id)}">
-                    Test Connection
+                    Test TCP
                   </button>
                   <button type="button" class="brk-ws-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white" data-id="${esc(b.id)}">
                     ${isConn ? 'Reconnect Live' : 'Connect Live'}
                   </button>
+                  ${isConn ? `<button type="button" class="brk-disc-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-200 dark:border-red-900 text-[#DC2626]" data-id="${esc(b.id)}">Disconnect</button>` : ''}
                   ${canEdit ? `
                     <button type="button" class="brk-edit-btn ml-auto p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100 dark:hover:bg-slate-800" data-id="${esc(b.id)}" title="Edit">
                       <i data-lucide="pencil" class="w-4 h-4"></i>
@@ -212,10 +225,16 @@ window.IoTPages.mqtt = (() => {
                   timestamp: new Date().toISOString()
                 }, null, 2))}</textarea>
               </div>
-              <button id="sim-send-btn" ${!canEdit ? 'disabled' : ''} class="px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-emerald-700 disabled:opacity-50 text-white font-semibold inline-flex items-center gap-2 transition">
-                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                <span>Ingest MQTT Payload</span>
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="sim-send-btn" ${!canEdit ? 'disabled' : ''} class="px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-emerald-700 disabled:opacity-50 text-white font-semibold inline-flex items-center gap-2 transition">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  <span>Ingest ke Backend</span>
+                </button>
+                <button id="sim-pub-ws-btn" ${!canEdit ? 'disabled' : ''} class="px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-blue-700 disabled:opacity-50 text-white font-semibold inline-flex items-center gap-2 transition">
+                  <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+                  <span>Publish ke Broker (WSS)</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -285,6 +304,10 @@ window.IoTPages.mqtt = (() => {
       if (b) IoTMqttClient.connectBroker(b);
     }));
 
+    container.querySelectorAll('.brk-disc-btn').forEach(btn => btn.addEventListener('click', () => {
+      IoTMqttClient.disconnectBroker(btn.getAttribute('data-id'));
+    }));
+
     container.querySelectorAll('.brk-edit-btn').forEach(btn => btn.addEventListener('click', () => {
       const b = brokers.find(x => x.id === btn.getAttribute('data-id'));
       if (b) openBrokerModal(b);
@@ -333,6 +356,27 @@ window.IoTPages.mqtt = (() => {
       }
     });
 
+    document.getElementById('sim-pub-ws-btn').addEventListener('click', () => {
+      const topic = document.getElementById('sim-topic-input').value.trim();
+      const raw = document.getElementById('sim-payload-input').value;
+      let parsed;
+      try { parsed = JSON.parse(raw); } catch {
+        IoTState.showToast('Invalid JSON payload', 'error');
+        return;
+      }
+      const liveBroker = brokers.find(b => IoTMqttClient.isLiveConnected(b.id));
+      if (!liveBroker) {
+        IoTState.showToast('Belum ada broker WebSocket yang Live Connected', 'warning');
+        return;
+      }
+      try {
+        IoTMqttClient.publishLive(liveBroker.id, topic, parsed);
+        IoTState.showToast(`Published to ${liveBroker.name} (${topic})`, 'info');
+      } catch (err) {
+        IoTState.showToast(err.message, 'error');
+      }
+    });
+
     document.getElementById('tab-live-btn').addEventListener('click', () => { activeTab = 'live'; render(container); });
     document.getElementById('tab-unrec-btn').addEventListener('click', () => { activeTab = 'unrecognized'; render(container); });
     const clrBtn = document.getElementById('clear-unrec-btn');
@@ -340,9 +384,22 @@ window.IoTPages.mqtt = (() => {
       await IoTApi.clearUnrecognized();
       render(container);
     });
+
+    lastContainer = container;
   }
 
-  function destroy() {}
+  let lastContainer = null;
+  function refreshLive() {
+    if (lastContainer && IoTState.state.currentRoute === 'mqtt') {
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.id === 'sim-payload-input' || activeEl.id === 'sim-topic-input')) return;
+      render(lastContainer);
+    }
+  }
 
-  return { render, destroy };
+  function destroy() {
+    lastContainer = null;
+  }
+
+  return { render, destroy, refreshLive };
 })();

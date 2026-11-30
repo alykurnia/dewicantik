@@ -173,6 +173,7 @@ window.IoTApp = (() => {
     await IoTState.refreshAll();
     updateShellChrome();
     startRealtimeStream();
+    IoTMqttClient.connectAllActive();
     await renderCurrentRoute();
   }
 
@@ -279,7 +280,12 @@ window.IoTApp = (() => {
     }, 200));
 
     // State subscriber
-    IoTState.subscribe(() => updateShellChrome());
+    IoTState.subscribe((st, topic) => {
+      updateShellChrome();
+      if ((topic === 'brokers' || topic === 'mqtt_message') && IoTState.state.currentRoute === 'mqtt' && currentPageModule && currentPageModule.refreshLive) {
+        currentPageModule.refreshLive();
+      }
+    });
 
     // Hash routing
     window.addEventListener('hashchange', () => {
