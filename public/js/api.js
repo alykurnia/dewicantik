@@ -58,7 +58,8 @@ window.IoTApi = (() => {
     getDevice: (id) => request(`/api/devices/${encodeURIComponent(id)}`),
     createDevice: (payload) => request('/api/devices', { method: 'POST', body: JSON.stringify(payload) }),
     updateDevice: (id, payload) => request(`/api/devices/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(payload) }),
-    deleteDevice: (id) => request(`/api/devices/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+    deleteDevice: (id, permanent = false) => request(`/api/devices/${encodeURIComponent(id)}${permanent ? '?permanent=true' : ''}`, { method: 'DELETE' }),
+    restoreDevice: (id) => request(`/api/devices/${encodeURIComponent(id)}/restore`, { method: 'POST' }),
     getTelemetry: (id, limit = 50) => request(`/api/devices/${encodeURIComponent(id)}/telemetry?limit=${limit}`),
     getLatestData: (id) => request(`/api/devices/${encodeURIComponent(id)}/latest`),
 

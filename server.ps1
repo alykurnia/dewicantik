@@ -928,7 +928,7 @@ try {
             }
 
             # SINGLE DEVICE & SUBRESOURCES: /api/devices/:id...
-            if ($path -match "^/api/devices/([^/]+)(?:/(telemetry|latest|history))?$") {
+            if ($path -match "^/api/devices/([^/]+)(?:/(telemetry|latest|history|restore))?$") {
                 $targetId = $Matches[1]
                 $sub = $Matches[2]
                 $u = Require-Role $req $res $null
@@ -1041,9 +1041,38 @@ try {
                     continue
                 }
 
+                if ($sub -eq "restore" -and $method -eq "POST") {
+                    $u = Require-Role $req $res @("Administrator", "Operator")
+                    if (-not $u) { continue }
+                    $dev["is_archived"] = $false
+                    $dev["is_active"] = $true
+                    $dev["updated_at"] = Get-IsoNow
+                    Add-ActivityLog "device" $dev["device_id"] "Device $($dev['name']) ($($dev['device_id'])) restored from archive by $($u['username'])" "info"
+                    Save-Database $script:Db
+                    $enriched = Build-EnrichedDevice $dev
+                    Broadcast-Sse "devices_updated" @{ action = "restored"; device = $enriched }
+                    Send-Json $res 200 @{ ok = $true; device = $enriched }
+                    continue
+                }
+
                 if ($method -eq "DELETE") {
                     $u = Require-Role $req $res @("Administrator", "Operator")
                     if (-not $u) { continue }
+                    $isPermanent = ($req.QueryString["permanent"] -eq "true")
+                    if ($isPermanent) {
+                        $uuid = $dev["id"]
+                        $devCode = $dev["device_id"]
+                        $devName = $dev["name"]
+                        $script:Db["devices"] = @($script:Db["devices"] | Where-Object { $_["id"] -ne $uuid })
+                        $script:Db["device_topics"] = @($script:Db["device_topics"] | Where-Object { $_["device_id"] -ne $uuid })
+                        $script:Db["device_status"] = @($script:Db["device_status"] | Where-Object { $_["device_id"] -ne $uuid })
+                        $script:Db["device_telemetry"] = @($script:Db["device_telemetry"] | Where-Object { $_["device_id"] -ne $uuid })
+                        Add-ActivityLog "device" $devCode "Device $devName ($devCode) permanently deleted by $($u['username'])" "danger"
+                        Save-Database $script:Db
+                        Broadcast-Sse "devices_updated" @{ action = "deleted"; device_id = $uuid }
+                        Send-Json $res 200 @{ ok = $true; permanent = $true; device_id = $devCode }
+                        continue
+                    }
                     # Soft delete / archive (Section 9.4: preserve historical telemetry)
                     $dev["is_archived"] = $true
                     $dev["is_active"] = $false

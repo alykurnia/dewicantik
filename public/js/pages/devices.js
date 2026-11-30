@@ -140,7 +140,7 @@ window.IoTPages.devices = (() => {
                             <button type="button" class="dev-edit-btn p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800" data-id="${esc(d.id)}" title="Edit">
                               <i data-lucide="pencil" class="w-4 h-4"></i>
                             </button>
-                            <button type="button" class="dev-del-btn p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-red-50 dark:hover:bg-slate-800" data-id="${esc(d.id)}" title="Archive">
+                            <button type="button" class="dev-del-btn p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-red-50 dark:hover:bg-slate-800" data-id="${esc(d.id)}" title="Delete Device">
                               <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                           ` : ''}

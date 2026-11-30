@@ -307,23 +307,26 @@ window.IoTModals = (() => {
       IoTState.showToast('Permission denied for your role', 'error');
       return;
     }
+    const alreadyArchived = Boolean(device.is_archived);
+    let selectedMode = alreadyArchived ? 'permanent' : 'permanent';
+
     const root = document.getElementById('modal-root');
     root.innerHTML = `
       <div class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl border border-[#E2E8F0] dark:border-slate-800 shadow-2xl p-6">
           <div class="flex items-start gap-3 mb-4">
             <div class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/60 text-[#DC2626] flex items-center justify-center shrink-0">
-              <i data-lucide="archive" class="w-5 h-5"></i>
+              <i data-lucide="trash-2" class="w-5 h-5"></i>
             </div>
             <div>
-              <h3 class="font-display font-bold text-base text-[#0F172A] dark:text-white">Archive Device?</h3>
+              <h3 class="font-display font-bold text-base text-[#0F172A] dark:text-white">Hapus Perangkat?</h3>
               <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">
-                This device will be archived and removed from the active list and map. Historical telemetry data will be safely preserved.
+                Pilih apakah perangkat ingin dihapus permanen dari database atau hanya diarsipkan.
               </p>
             </div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 mb-5 text-xs space-y-1">
+          <div class="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 mb-4 text-xs space-y-1">
             <div class="flex justify-between">
               <span class="text-[#64748B]">Device Name</span>
               <span class="font-semibold text-[#0F172A] dark:text-white">${esc(device.name)}</span>
@@ -334,26 +337,63 @@ window.IoTModals = (() => {
             </div>
           </div>
 
+          <div class="space-y-2 mb-5 text-xs">
+            <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition border-red-300 dark:border-red-900 bg-red-50/50 dark:bg-red-950/20">
+              <input type="radio" name="delete-mode" value="permanent" checked class="mt-0.5 text-[#DC2626]" />
+              <div>
+                <div class="font-semibold text-[#DC2626]">Hapus Permanen (Delete Forever)</div>
+                <div class="text-[11px] text-[#64748B] dark:text-slate-400">Hapus total perangkat, topik MQTT, status, dan seluruh histori telemetrinya dari database.</div>
+              </div>
+            </label>
+            ${!alreadyArchived ? `
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition border-[#E2E8F0] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">
+                <input type="radio" name="delete-mode" value="archive" class="mt-0.5 text-[#2563EB]" />
+                <div>
+                  <div class="font-semibold text-[#0F172A] dark:text-white">Arsipkan Saja (Archive)</div>
+                  <div class="text-[11px] text-[#64748B] dark:text-slate-400">Hapus dari daftar aktif &amp; peta, namun data histori telemetri tetap disimpan.</div>
+                </div>
+              </label>
+            ` : ''}
+          </div>
+
           <div class="flex items-center justify-end gap-2.5">
-            <button id="archive-cancel-btn" class="px-4 py-2 text-sm font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
-            <button id="archive-confirm-btn" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#DC2626] hover:bg-red-700 text-white">Archive Device</button>
+            <button id="archive-cancel-btn" class="px-4 py-2 text-sm font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Batal</button>
+            <button id="archive-confirm-btn" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#DC2626] hover:bg-red-700 text-white">Hapus Permanen</button>
           </div>
         </div>
       </div>
     `;
     if (window.lucide) lucide.createIcons({ nodes: [root] });
+
+    const confirmBtn = document.getElementById('archive-confirm-btn');
+    root.querySelectorAll('input[name="delete-mode"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        selectedMode = e.target.value;
+        confirmBtn.textContent = selectedMode === 'permanent' ? 'Hapus Permanen' : 'Arsipkan Perangkat';
+      });
+    });
+
     document.getElementById('archive-cancel-btn').addEventListener('click', closeModal);
-    document.getElementById('archive-confirm-btn').addEventListener('click', async () => {
+    confirmBtn.addEventListener('click', async () => {
+      const isPermanent = selectedMode === 'permanent';
+      confirmBtn.disabled = true;
       try {
-        await IoTApi.deleteDevice(device.id);
-        IoTState.showToast(`Device ${device.device_id} archived (telemetry preserved)`, 'success');
+        await IoTApi.deleteDevice(device.id, isPermanent);
+        IoTState.showToast(
+          isPermanent
+            ? `Device ${device.device_id} berhasil dihapus permanen`
+            : `Device ${device.device_id} diarsipkan (histori tersimpan)`,
+          'success'
+        );
         closeModal();
         await IoTState.refreshAll();
+        IoTMqttClient.syncSubscriptions();
         if (window.location.hash.includes(device.id)) {
           window.location.hash = '#devices';
         }
       } catch (err) {
-        IoTState.showToast(err.message || 'Failed to archive device', 'error');
+        IoTState.showToast(err.message || 'Gagal menghapus device', 'error');
+        confirmBtn.disabled = false;
       }
     });
   }

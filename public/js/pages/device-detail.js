@@ -52,7 +52,7 @@ window.IoTPages.deviceDetail = (() => {
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Device
                 </button>
                 <button id="detail-archive-btn" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-red-200 dark:border-red-900 text-[#DC2626] hover:bg-red-50 dark:hover:bg-red-950/40 inline-flex items-center gap-1.5">
-                  <i data-lucide="archive" class="w-3.5 h-3.5"></i> Archive
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
                 </button>
               ` : ''}
             </div>
