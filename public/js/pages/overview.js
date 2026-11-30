@@ -92,17 +92,22 @@ window.IoTPages.overview = (() => {
         <!-- Map-Centric Main Grid: Large Map Preview + Quick Device Access -->
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
           <!-- Largest Visual Element: Interactive Map Preview -->
-          <div class="xl:col-span-2 bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs flex flex-col">
-            <div class="px-5 py-3.5 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between">
+          <div class="xl:col-span-2 bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs flex flex-col" style="isolation: isolate;">
+            <div class="px-5 py-3.5 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <i data-lucide="globe" class="w-4 h-4 text-[#2563EB]"></i>
                 <h2 class="font-display font-bold text-sm text-[#0F172A] dark:text-white">Live Device Map</h2>
               </div>
-              <div class="flex items-center gap-3 text-[11px] font-medium">
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>Online</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#EAB308]"></span>Warning</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>Offline</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#64748B]"></span>Unknown</span>
+              <div class="flex items-center gap-2.5">
+                <div id="overview-map-legend" class="flex items-center gap-3 text-[11px] font-medium">
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>Online</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#EAB308]"></span>Warning</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>Offline</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#64748B]"></span>Unknown</span>
+                </div>
+                <button type="button" id="overview-legend-toggle" class="p-1.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 text-[#64748B] hover:bg-slate-50 dark:hover:bg-slate-800 transition" title="Sembunyikan/Tampilkan Legenda">
+                  <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+                </button>
               </div>
             </div>
             <div id="overview-map" class="w-full h-[420px] z-10" style="width: 100%; height: 420px;"></div>
@@ -188,6 +193,16 @@ window.IoTPages.overview = (() => {
     mapInstance = IoTMap.createDeviceMap(mapEl, { zoom: 5, showLayerToggle: true });
     mapInstance.setDevices(activeDevices);
     if (activeDevices.length) setTimeout(() => mapInstance.fitAll(), 260);
+
+    const ovLegendBtn = document.getElementById('overview-legend-toggle');
+    const ovLegendEl = document.getElementById('overview-map-legend');
+    if (ovLegendBtn && ovLegendEl) {
+      ovLegendBtn.addEventListener('click', () => {
+        const hidden = ovLegendEl.classList.toggle('hidden');
+        ovLegendBtn.innerHTML = `<i data-lucide="${hidden ? 'eye' : 'eye-off'}" class="w-3.5 h-3.5"></i>`;
+        if (window.lucide) lucide.createIcons({ nodes: [ovLegendBtn] });
+      });
+    }
 
     // Quick access clicks focus marker on preview map
     container.querySelectorAll('.overview-dev-item').forEach(el => {

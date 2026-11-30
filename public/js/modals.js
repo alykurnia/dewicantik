@@ -26,7 +26,7 @@ window.IoTModals = (() => {
 
     const root = document.getElementById('modal-root');
     root.innerHTML = `
-      <div class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
+      <div class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4 overflow-y-auto" style="z-index: 2000;">
         <div class="bg-white dark:bg-slate-900 w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-3xl sm:rounded-2xl border border-[#E2E8F0] dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
           <!-- Header -->
           <div class="px-6 py-4 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between shrink-0">
@@ -319,7 +319,7 @@ window.IoTModals = (() => {
 
     const root = document.getElementById('modal-root');
     root.innerHTML = `
-      <div class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" style="z-index: 2000;">
         <div class="bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl border border-[#E2E8F0] dark:border-slate-800 shadow-2xl p-6">
           <div class="flex items-start gap-3 mb-4">
             <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">

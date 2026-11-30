@@ -12,6 +12,7 @@ window.IoTPages.map = (() => {
   };
   let sidePanelOpen = true;
   let mobileSheetOpen = false;
+  let overlayVisible = true;
 
   function getFilteredDevices() {
     const q = filters.search.trim().toLowerCase();
@@ -62,14 +63,14 @@ window.IoTPages.map = (() => {
     const unknown = filtered.filter(d => d.status === 'Unknown').length;
 
     container.innerHTML = `
-      <div class="relative w-full h-[calc(100vh-4rem)] flex overflow-hidden" style="height: calc(100vh - 4rem); min-height: 500px;">
+      <div class="relative w-full h-[calc(100vh-4rem)] flex overflow-hidden" style="height: calc(100vh - 4rem); min-height: 500px; isolation: isolate;">
         <!-- Main Map Area -->
         <div class="relative flex-1 h-full flex flex-col" style="min-width: 0; min-height: 420px;">
           <!-- Top Map Controls & Mini Stats Overlay -->
           <div class="absolute top-3 left-3 right-3 z-[400] flex flex-col gap-2 pointer-events-none">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <!-- Compact Floating Stats Pill -->
-              <div class="pointer-events-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-md px-3.5 py-2 flex flex-wrap items-center gap-3 text-xs">
+              <!-- Compact Floating Stats Pill (Legenda) -->
+              <div id="map-stats-pill" class="${overlayVisible ? '' : 'hidden '}pointer-events-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-md px-3.5 py-2 flex flex-wrap items-center gap-3 text-xs">
                 <span class="font-display font-bold text-[#0F172A] dark:text-white">Showing <span id="map-visible-count">${filtered.length}</span></span>
                 <span class="h-3.5 w-px bg-[#E2E8F0] dark:bg-slate-700"></span>
                 <span class="inline-flex items-center gap-1.5 text-[#16A34A] font-semibold"><span class="w-2 h-2 rounded-full bg-[#16A34A]"></span><span id="map-stat-online">${online}</span> Online</span>
@@ -81,7 +82,11 @@ window.IoTPages.map = (() => {
               </div>
 
               <!-- Map Action Buttons -->
-              <div class="pointer-events-auto flex items-center gap-2">
+              <div class="pointer-events-auto flex items-center gap-2 ml-auto">
+                <button id="map-toggle-overlay-btn" class="px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 shadow-md text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5 transition" title="Sembunyikan/Tampilkan Legenda & Filter">
+                  <i data-lucide="${overlayVisible ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5 text-[#64748B]"></i>
+                  <span class="hidden sm:inline">${overlayVisible ? 'Sembunyikan Legenda' : 'Tampilkan Legenda'}</span>
+                </button>
                 <button id="map-fit-btn" class="px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 shadow-md text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5 transition" title="Fit all markers">
                   <i data-lucide="scan" class="w-3.5 h-3.5 text-[#2563EB]"></i>
                   <span class="hidden sm:inline">Fit All</span>
@@ -99,7 +104,7 @@ window.IoTPages.map = (() => {
             </div>
 
             <!-- Filter & Search Bar -->
-            <div class="pointer-events-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-md p-2 flex flex-wrap items-center gap-2 max-w-4xl">
+            <div id="map-filter-bar" class="${overlayVisible ? '' : 'hidden '}pointer-events-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-md p-2 flex flex-wrap items-center gap-2 max-w-4xl">
               <div class="relative flex-1 min-w-[160px]">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2"></i>
                 <input id="map-device-search" type="text" value="${esc(filters.search)}" placeholder="Filter device ID, name..."
@@ -254,6 +259,22 @@ window.IoTPages.map = (() => {
       });
     });
     document.getElementById('map-fit-btn').addEventListener('click', () => mapInstance.fitAll());
+
+    const toggleOverlayBtn = document.getElementById('map-toggle-overlay-btn');
+    toggleOverlayBtn.addEventListener('click', () => {
+      overlayVisible = !overlayVisible;
+      const statsPill = document.getElementById('map-stats-pill');
+      const filterBar = document.getElementById('map-filter-bar');
+      if (overlayVisible) {
+        statsPill.classList.remove('hidden');
+        filterBar.classList.remove('hidden');
+      } else {
+        statsPill.classList.add('hidden');
+        filterBar.classList.add('hidden');
+      }
+      toggleOverlayBtn.innerHTML = `<i data-lucide="${overlayVisible ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5 text-[#64748B]"></i><span class="hidden sm:inline">${overlayVisible ? 'Sembunyikan Legenda' : 'Tampilkan Legenda'}</span>`;
+      if (window.lucide) lucide.createIcons({ nodes: [toggleOverlayBtn] });
+    });
 
     document.getElementById('map-toggle-panel-btn').addEventListener('click', () => {
       sidePanelOpen = !sidePanelOpen;

@@ -9,7 +9,7 @@ window.IoTPages.mqtt = (() => {
     const isEdit = Boolean(existing);
     const root = document.getElementById('modal-root');
     root.innerHTML = `
-      <div class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" style="z-index: 2000;">
         <div class="bg-white dark:bg-slate-900 max-w-lg w-full rounded-2xl border border-[#E2E8F0] dark:border-slate-800 shadow-2xl overflow-hidden">
           <div class="px-6 py-4 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between">
             <h3 class="font-display font-bold text-base text-[#0F172A] dark:text-white">${isEdit ? 'Edit MQTT Broker' : 'Add MQTT Broker'}</h3>
