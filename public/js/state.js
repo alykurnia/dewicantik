@@ -5,7 +5,7 @@ window.IoTState = (() => {
   const state = {
     user: null,
     settings: {
-      appName: 'GeoIoT Mapper',
+      appName: 'Dashboard KMTek',
       offlineTimeoutSeconds: 120,
       mapDefaultLat: -2.5489,
       mapDefaultLng: 113.9213,

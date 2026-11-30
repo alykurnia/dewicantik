@@ -61,7 +61,7 @@ window.IoTMap = (() => {
           { key: 'satellite', label: 'Satelit' }
         ].map(opt => {
           const isAct = activeKey === opt.key;
-          return `<button type="button" data-layer="${opt.key}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isAct ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${opt.label}</button>`;
+          return `<button type="button" data-layer="${opt.key}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isAct ? 'bg-[#DC2626] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${opt.label}</button>`;
         }).join('');
         div.querySelectorAll('button').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -144,13 +144,13 @@ window.IoTMap = (() => {
           </div>
           <div class="pt-1.5 border-t border-[#E2E8F0] dark:border-slate-800">
             <div class="text-[11px] text-[#64748B] dark:text-slate-400 mb-0.5">MQTT Topic</div>
-            <div class="font-mono text-[11px] text-[#2563EB] dark:text-blue-400 truncate bg-slate-50 dark:bg-slate-800/80 px-2 py-1 rounded">${esc(topicText)}</div>
+            <div class="font-mono text-[11px] text-[#DC2626] dark:text-red-400 truncate bg-slate-50 dark:bg-slate-800/80 px-2 py-1 rounded">${esc(topicText)}</div>
           </div>
         </div>
 
         <div class="px-4 py-2.5 bg-[#F8FAFC] dark:bg-slate-800/60 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center gap-2">
           <button type="button" onclick="window.location.hash='#devices/${esc(device.id)}'"
-            class="flex-1 py-1.5 px-2.5 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold transition text-center">
+            class="flex-1 py-1.5 px-2.5 rounded-lg bg-[#DC2626] hover:bg-red-700 text-white text-xs font-semibold transition text-center">
             View Details
           </button>
           ${canEdit ? `
@@ -235,7 +235,7 @@ window.IoTMap = (() => {
             { key: 'satellite', label: 'Satelit' }
           ].map(opt => {
             const isAct = currentLayerKey === opt.key;
-            return `<button type="button" data-layer="${opt.key}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isAct ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${opt.label}</button>`;
+            return `<button type="button" data-layer="${opt.key}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isAct ? 'bg-[#DC2626] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${opt.label}</button>`;
           }).join('');
           div.querySelectorAll('button').forEach(btn => {
             btn.addEventListener('click', () => {

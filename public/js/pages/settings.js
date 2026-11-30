@@ -37,7 +37,7 @@ window.IoTPages.settings = (() => {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
               <div>
                 <label class="block font-semibold mb-1">Application Name</label>
-                <input id="set-app-name" type="text" ${!isAdmin ? 'disabled' : ''} value="${esc(s.appName || 'GeoIoT Mapper')}"
+                <input id="set-app-name" type="text" ${!isAdmin ? 'disabled' : ''} value="${esc(s.appName || 'Dashboard KMTek')}"
                   class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800" />
               </div>
               <div>
@@ -77,7 +77,7 @@ window.IoTPages.settings = (() => {
                 <button type="button" id="set-theme-dark" class="px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700">Dark</button>
               </div>
               ${isAdmin ? `
-                <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white">Save Configuration</button>
+                <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#DC2626] hover:bg-red-700 text-white">Save Configuration</button>
               ` : ''}
             </div>
           </form>
@@ -108,7 +108,7 @@ window.IoTPages.settings = (() => {
                   class="flex-1 px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800" />
                 <input id="new-cat-desc" type="text" placeholder="Description"
                   class="flex-1 px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800" />
-                <button type="submit" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#2563EB] text-white">Add</button>
+                <button type="submit" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#DC2626] text-white">Add</button>
               </form>
             ` : ''}
           </div>
@@ -142,7 +142,7 @@ window.IoTPages.settings = (() => {
                       <td class="py-2.5 px-3">${esc(u.name)}</td>
                       <td class="py-2.5 px-3 text-[#64748B]">${esc(u.email)}</td>
                       <td class="py-2.5 px-3">
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/50 text-[#2563EB]">${esc(u.role)}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 dark:bg-red-950/50 text-[#DC2626]">${esc(u.role)}</span>
                       </td>
                       <td class="py-2.5 px-3 text-right">
                         ${u.id !== IoTState.state.user?.id ? `
@@ -166,7 +166,7 @@ window.IoTPages.settings = (() => {
                   <option value="Viewer">Viewer</option>
                   <option value="Administrator">Administrator</option>
                 </select>
-                <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#2563EB] text-white font-semibold">Create</button>
+                <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#DC2626] text-white font-semibold">Create</button>
               </div>
             </form>
           </div>
@@ -184,7 +184,7 @@ window.IoTPages.settings = (() => {
         e.preventDefault();
         try {
           await IoTApi.updateSettings({
-            appName: document.getElementById('set-app-name').value.trim() || 'GeoIoT Mapper',
+            appName: document.getElementById('set-app-name').value.trim() || 'Dashboard KMTek',
             offlineTimeoutSeconds: parseInt(document.getElementById('set-timeout').value, 10) || 120,
             mapDefaultLat: parseFloat(document.getElementById('set-lat').value),
             mapDefaultLng: parseFloat(document.getElementById('set-lng').value),

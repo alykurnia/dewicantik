@@ -65,7 +65,7 @@ window.IoTPages.devices = (() => {
             <p class="text-sm text-[#64748B] dark:text-slate-400">Add, edit, locate, and monitor registered IoT devices</p>
           </div>
           ${canEdit ? `
-            <button id="devices-add-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+            <button id="devices-add-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Add Device</span>
             </button>
@@ -77,7 +77,7 @@ window.IoTPages.devices = (() => {
           <div class="relative flex-1 min-w-[200px]">
             <i data-lucide="search" class="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2"></i>
             <input id="dev-search-input" type="text" value="${esc(state.search)}" placeholder="Search Device ID, name, topic, address..."
-              class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+              class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
           </div>
           <select id="dev-cat-filter" class="px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800">
             <option value="all">All Categories</option>
@@ -121,7 +121,7 @@ window.IoTPages.devices = (() => {
                   const loc = d.address || `${d.latitude.toFixed(4)}, ${d.longitude.toFixed(4)}`;
                   return `
                     <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
-                      <td class="py-3.5 px-4 font-mono text-xs font-semibold text-[#2563EB] dark:text-blue-400">
+                      <td class="py-3.5 px-4 font-mono text-xs font-semibold text-[#DC2626] dark:text-red-400">
                         <a href="#devices/${esc(d.id)}" class="hover:underline">${esc(d.device_id)}</a>
                       </td>
                       <td class="py-3.5 px-4">
@@ -140,7 +140,7 @@ window.IoTPages.devices = (() => {
                       <td class="py-3.5 px-4 font-mono text-xs text-[#64748B]">${IoTState.timeAgo(d.last_seen)}</td>
                       <td class="py-3.5 px-4 text-right">
                         <div class="inline-flex items-center gap-1">
-                          <button type="button" class="dev-view-btn p-1.5 rounded-lg text-[#64748B] hover:text-[#2563EB] hover:bg-blue-50 dark:hover:bg-slate-800" data-id="${esc(d.id)}" title="View Details">
+                          <button type="button" class="dev-view-btn p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-red-50 dark:hover:bg-slate-800" data-id="${esc(d.id)}" title="View Details">
                             <i data-lucide="eye" class="w-4 h-4"></i>
                           </button>
                           <button type="button" class="dev-map-btn p-1.5 rounded-lg text-[#64748B] hover:text-[#16A34A] hover:bg-emerald-50 dark:hover:bg-slate-800" data-id="${esc(d.id)}" title="View on Map">
@@ -177,7 +177,7 @@ window.IoTPages.devices = (() => {
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <div class="font-display font-bold text-sm text-[#0F172A] dark:text-white">${esc(d.name)}</div>
-                    <div class="font-mono text-xs text-[#2563EB]">${esc(d.device_id)}</div>
+                    <div class="font-mono text-xs text-[#DC2626]">${esc(d.device_id)}</div>
                   </div>
                   <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${sm.bgClass}">${sm.label}</span>
                 </div>
@@ -187,7 +187,7 @@ window.IoTPages.devices = (() => {
                   <div class="font-mono truncate"><strong class="font-sans text-[#0F172A] dark:text-slate-300">Topic:</strong> ${esc(d.primary_topic || '—')}</div>
                 </div>
                 <div class="pt-2 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center gap-2">
-                  <button type="button" class="dev-view-btn flex-1 py-1.5 text-xs font-semibold rounded-lg bg-[#2563EB] text-white" data-id="${esc(d.id)}">Details</button>
+                  <button type="button" class="dev-view-btn flex-1 py-1.5 text-xs font-semibold rounded-lg bg-[#DC2626] text-white" data-id="${esc(d.id)}">Details</button>
                   <button type="button" class="dev-map-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E8F0] dark:border-slate-700" data-id="${esc(d.id)}">Map</button>
                   ${canEdit ? `
                     <button type="button" class="dev-edit-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E8F0] dark:border-slate-700" data-id="${esc(d.id)}">Edit</button>

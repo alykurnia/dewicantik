@@ -30,12 +30,12 @@ window.IoTPages.deviceDetail = (() => {
           <!-- Breadcrumb & Header -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <a href="#devices" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#2563EB] mb-1.5">
+              <a href="#devices" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#DC2626] mb-1.5">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Devices
               </a>
               <div class="flex flex-wrap items-center gap-3">
                 <h1 class="font-display font-bold text-2xl text-[#0F172A] dark:text-white">${esc(d.name)}</h1>
-                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-blue-400 font-semibold">${esc(d.device_id)}</span>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950/60 text-[#DC2626] dark:text-red-400 font-semibold">${esc(d.device_id)}</span>
                 <span id="detail-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${sm.bgClass}">
                   <span class="w-2 h-2 rounded-full ${sm.dotClass}"></span>
                   ${sm.label}
@@ -50,7 +50,7 @@ window.IoTPages.deviceDetail = (() => {
                 <button id="detail-sim-btn" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5">
                   <i data-lucide="zap" class="w-3.5 h-3.5 text-[#EAB308]"></i> Send Test Telemetry
                 </button>
-                <button id="detail-edit-btn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white inline-flex items-center gap-1.5">
+                <button id="detail-edit-btn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#DC2626] hover:bg-red-700 text-white inline-flex items-center gap-1.5">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Device
                 </button>
                 <button id="detail-archive-btn" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-red-200 dark:border-red-900 text-[#DC2626] hover:bg-red-50 dark:hover:bg-red-950/40 inline-flex items-center gap-1.5">
@@ -128,9 +128,9 @@ window.IoTPages.deviceDetail = (() => {
                     <div class="p-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800/60 text-xs">
                       <div class="flex items-center justify-between mb-1">
                         <span class="font-semibold text-[#0F172A] dark:text-white">${esc(t.broker_name)}</span>
-                        <span class="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] text-[10px] font-semibold">${esc(t.topic_type)} • ${esc(t.payload_format)}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-red-50 dark:bg-red-950/60 text-[#DC2626] text-[10px] font-semibold">${esc(t.topic_type)} • ${esc(t.payload_format)}</span>
                       </div>
-                      <div class="font-mono text-[#2563EB] dark:text-blue-400 break-all">${esc(t.topic)}</div>
+                      <div class="font-mono text-[#DC2626] dark:text-red-400 break-all">${esc(t.topic)}</div>
                     </div>
                   `).join('') : `<div class="text-xs text-[#64748B] p-3 rounded-lg bg-[#F8FAFC] dark:bg-slate-800">No MQTT topics configured. Device still displays on map.</div>`}
                 </div>
@@ -217,7 +217,7 @@ window.IoTPages.deviceDetail = (() => {
           }
         });
         const keys = Array.from(numericKeys).slice(0, 4);
-        const colors = ['#2563EB', '#16A34A', '#EAB308', '#DC2626'];
+        const colors = ['#DC2626', '#16A34A', '#EAB308', '#DC2626'];
         const datasets = keys.map((k, idx) => ({
           label: k,
           data: chronological.map(item => (item.payload && typeof item.payload[k] === 'number') ? item.payload[k] : null),
@@ -337,7 +337,7 @@ window.IoTPages.deviceDetail = (() => {
           }
         });
         const keys = Array.from(numericKeys).slice(0, 4);
-        const colors = ['#2563EB', '#16A34A', '#EAB308', '#DC2626'];
+        const colors = ['#DC2626', '#16A34A', '#EAB308', '#DC2626'];
         telChart.data.labels = chronological.map(item => IoTState.formatTime(item.received_at));
         telChart.data.datasets = keys.map((k, idx) => ({
           label: k,

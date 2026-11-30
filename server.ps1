@@ -74,7 +74,7 @@ function Create-SeedDatabase {
 
     $db = @{
         settings = @{
-            appName = "GeoIoT Mapper"
+            appName = "Dashboard KMTek"
             offlineTimeoutSeconds = 120
             telemetryRetentionDays = 90
             mapDefaultLat = -2.5489
@@ -617,6 +617,8 @@ function Serve-Static($res, [string]$RelPath) {
         ".json" { "application/json; charset=utf-8" }
         ".svg"  { "image/svg+xml" }
         ".png"  { "image/png" }
+        ".jpg"  { "image/jpeg" }
+        ".jpeg" { "image/jpeg" }
         ".ico"  { "image/x-icon" }
         default { "application/octet-stream" }
     }

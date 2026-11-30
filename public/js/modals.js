@@ -43,7 +43,7 @@ window.IoTModals = (() => {
           <form id="device-modal-form" class="flex-1 overflow-y-auto p-6 space-y-6">
             <!-- Section A: General Information -->
             <div>
-              <h4 class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-3 flex items-center gap-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#DC2626] mb-3 flex items-center gap-2">
                 <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
                 A. General Information
               </h4>
@@ -51,42 +51,42 @@ window.IoTModals = (() => {
                 <div>
                   <label class="block text-xs font-semibold mb-1">Device ID <span class="text-[#DC2626]">*</span></label>
                   <input id="dev-form-device-id" type="text" required value="${esc(existing?.device_id || '')}" placeholder="e.g. AWS-MAPPI-001"
-                    class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                    class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
                   ${isEdit ? `<p class="text-[11px] text-amber-600 dark:text-amber-400 mt-1">Changing Device ID affects MQTT matching; historical UUID links stay intact.</p>` : ''}
                 </div>
                 <div>
                   <label class="block text-xs font-semibold mb-1">Device Name <span class="text-[#DC2626]">*</span></label>
                   <input id="dev-form-name" type="text" required value="${esc(existing?.name || '')}" placeholder="e.g. AWS Mini Station"
-                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold mb-1">Category <span class="text-[#DC2626]">*</span></label>
                   <select id="dev-form-category" required
-                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]">
                     ${categories.map(c => `<option value="${esc(c.id)}" ${existing?.category_id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
                   </select>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold mb-1">Manufacturer</label>
                   <input id="dev-form-manufacturer" type="text" value="${esc(existing?.manufacturer || '')}" placeholder="e.g. Mertani Tech"
-                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold mb-1">Installation Date</label>
                   <input id="dev-form-install-date" type="date" value="${esc(existing?.installation_date || new Date().toISOString().slice(0, 10))}"
-                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
                 </div>
                 <div class="flex items-center pt-5">
                   <label class="inline-flex items-center gap-2.5 cursor-pointer">
                     <input id="dev-form-active" type="checkbox" ${existing ? (existing.is_active ? 'checked' : '') : 'checked'}
-                      class="w-4 h-4 rounded text-[#2563EB] focus:ring-[#2563EB]" />
+                      class="w-4 h-4 rounded text-[#DC2626] focus:ring-[#DC2626]" />
                     <span class="text-sm font-medium">Device Active (visible on map by default)</span>
                   </label>
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-xs font-semibold mb-1">Description</label>
                   <textarea id="dev-form-desc" rows="2" placeholder="Optional sensor notes and deployment details..."
-                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]">${esc(existing?.description || '')}</textarea>
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]">${esc(existing?.description || '')}</textarea>
                 </div>
               </div>
             </div>
@@ -94,7 +94,7 @@ window.IoTModals = (() => {
             <!-- Section B: Geographic Location & Coordinate Picker -->
             <div class="pt-4 border-t border-[#E2E8F0] dark:border-slate-800">
               <div class="flex items-center justify-between mb-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-[#2563EB] flex items-center gap-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#DC2626] flex items-center gap-2">
                   <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
                   B. Geographic Location (Manual or Select on Map)
                 </h4>
@@ -104,17 +104,17 @@ window.IoTModals = (() => {
                 <div>
                   <label class="block text-xs font-semibold mb-1">Latitude (-90 to 90) <span class="text-[#DC2626]">*</span></label>
                   <input id="dev-form-lat" type="number" step="any" required value="${initLat}"
-                    class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                    class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold mb-1">Longitude (-180 to 180) <span class="text-[#DC2626]">*</span></label>
                   <input id="dev-form-lng" type="number" step="any" required value="${initLng}"
-                    class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                    class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold mb-1">Address / Site Name</label>
                   <input id="dev-form-address" type="text" value="${esc(existing?.address || '')}" placeholder="e.g. Yogyakarta, DIY"
-                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
                 </div>
               </div>
               <div id="picker-map-container" class="w-full h-56 rounded-xl border border-[#E2E8F0] dark:border-slate-700 overflow-hidden z-10" style="width: 100%; height: 240px;"></div>
@@ -123,7 +123,7 @@ window.IoTModals = (() => {
             <!-- Section C: MQTT Configuration -->
             <div class="pt-4 border-t border-[#E2E8F0] dark:border-slate-800">
               <div class="flex items-center justify-between mb-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-[#2563EB] flex items-center gap-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#DC2626] flex items-center gap-2">
                   <i data-lucide="radio" class="w-3.5 h-3.5"></i>
                   C. MQTT Configuration (Optional, Multi-Topic Supported)
                 </h4>
@@ -142,7 +142,7 @@ window.IoTModals = (() => {
             <button type="button" id="modal-cancel-btn" class="px-4 py-2 text-sm font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition">
               Cancel
             </button>
-            <button type="submit" form="device-modal-form" id="device-save-btn" class="px-5 py-2 text-sm font-semibold rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white shadow-sm transition flex items-center gap-2">
+            <button type="submit" form="device-modal-form" id="device-save-btn" class="px-5 py-2 text-sm font-semibold rounded-lg bg-[#DC2626] hover:bg-red-700 text-white shadow-sm transition flex items-center gap-2">
               <i data-lucide="save" class="w-4 h-4"></i>
               <span>${isEdit ? 'Save Changes' : 'Register Device'}</span>
             </button>
@@ -345,7 +345,7 @@ window.IoTModals = (() => {
             </div>
             <div class="flex justify-between">
               <span class="text-[#64748B]">Device ID</span>
-              <span class="font-mono font-semibold text-[#2563EB]">${esc(device.device_id)}</span>
+              <span class="font-mono font-semibold text-[#DC2626]">${esc(device.device_id)}</span>
             </div>
           </div>
 
@@ -359,7 +359,7 @@ window.IoTModals = (() => {
             </label>
             ${!alreadyArchived ? `
               <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition border-[#E2E8F0] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">
-                <input type="radio" name="delete-mode" value="archive" class="mt-0.5 text-[#2563EB]" />
+                <input type="radio" name="delete-mode" value="archive" class="mt-0.5 text-[#DC2626]" />
                 <div>
                   <div class="font-semibold text-[#0F172A] dark:text-white">Arsipkan Saja (Archive)</div>
                   <div class="text-[11px] text-[#64748B] dark:text-slate-400">Hapus dari daftar aktif &amp; peta, namun data histori telemetri tetap disimpan.</div>

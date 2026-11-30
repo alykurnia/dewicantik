@@ -58,12 +58,12 @@ window.IoTPages.mqtt = (() => {
               </div>
             </div>
             <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input id="brk-active" type="checkbox" ${existing ? (existing.is_active ? 'checked' : '') : 'checked'} class="rounded text-[#2563EB]" />
+              <input id="brk-active" type="checkbox" ${existing ? (existing.is_active ? 'checked' : '') : 'checked'} class="rounded text-[#DC2626]" />
               <span class="font-medium">Broker Enabled</span>
             </label>
             <div class="pt-3 border-t border-[#E2E8F0] dark:border-slate-800 flex justify-end gap-2">
               <button type="button" id="brk-cancel" class="px-4 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700">Cancel</button>
-              <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#2563EB] text-white">Save Broker</button>
+              <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#DC2626] text-white">Save Broker</button>
             </div>
           </form>
         </div>
@@ -119,7 +119,7 @@ window.IoTPages.mqtt = (() => {
             <p class="text-sm text-[#64748B] dark:text-slate-400">Centralized broker management, live WebSocket subscriptions &amp; payload ingestion</p>
           </div>
           ${canEdit ? `
-            <button id="add-broker-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+            <button id="add-broker-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Add Broker</span>
             </button>
@@ -148,7 +148,7 @@ window.IoTPages.mqtt = (() => {
                       <h3 class="font-display font-bold text-base text-[#0F172A] dark:text-white">${esc(b.name)}</h3>
                       <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-[#64748B]">${esc(b.protocol)}</span>
                     </div>
-                    <div class="font-mono text-xs text-[#2563EB] dark:text-blue-400 mt-1">${esc(b.host)}:${b.port}${esc(b.wsPath || '')}</div>
+                    <div class="font-mono text-xs text-[#DC2626] dark:text-red-400 mt-1">${esc(b.host)}:${b.port}${esc(b.wsPath || '')}</div>
                   </div>
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusCls}">
                     <span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>
@@ -163,7 +163,7 @@ window.IoTPages.mqtt = (() => {
                   <div><span class="text-[#64748B]">Active:</span> <span class="font-medium">${b.is_active ? 'Yes' : 'No'}</span></div>
                   <div class="col-span-2 pt-1.5 border-t border-[#E2E8F0] dark:border-slate-700/60">
                     <span class="text-[#64748B]">Subscribed Topics:</span>
-                    <div class="font-mono text-[11px] text-[#2563EB] dark:text-blue-400 mt-0.5 break-all">
+                    <div class="font-mono text-[11px] text-[#DC2626] dark:text-red-400 mt-0.5 break-all">
                       ${subTopics.length ? subTopics.map(t => esc(t)).join(', ') : '<span class="text-[#64748B]">No active Subscribe topics</span>'}
                     </div>
                   </div>
@@ -173,7 +173,7 @@ window.IoTPages.mqtt = (() => {
                   <button type="button" class="brk-test-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800" data-id="${esc(b.id)}">
                     Test TCP
                   </button>
-                  <button type="button" class="brk-ws-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white" data-id="${esc(b.id)}">
+                  <button type="button" class="brk-ws-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#DC2626] hover:bg-red-700 text-white" data-id="${esc(b.id)}">
                     ${isConn ? 'Reconnect Live' : 'Connect Live'}
                   </button>
                   ${isConn ? `<button type="button" class="brk-disc-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-200 dark:border-red-900 text-[#DC2626]" data-id="${esc(b.id)}">Disconnect</button>` : ''}
@@ -230,7 +230,7 @@ window.IoTPages.mqtt = (() => {
                   <i data-lucide="send" class="w-3.5 h-3.5"></i>
                   <span>Ingest ke Backend</span>
                 </button>
-                <button id="sim-pub-ws-btn" ${!canEdit ? 'disabled' : ''} class="px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-blue-700 disabled:opacity-50 text-white font-semibold inline-flex items-center gap-2 transition">
+                <button id="sim-pub-ws-btn" ${!canEdit ? 'disabled' : ''} class="px-4 py-2 rounded-lg bg-[#DC2626] hover:bg-red-700 disabled:opacity-50 text-white font-semibold inline-flex items-center gap-2 transition">
                   <i data-lucide="radio" class="w-3.5 h-3.5"></i>
                   <span>Publish ke Broker (WSS)</span>
                 </button>
@@ -242,7 +242,7 @@ window.IoTPages.mqtt = (() => {
           <div class="bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col">
             <div class="px-5 py-3 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <button id="tab-live-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${activeTab === 'live' ? 'bg-blue-50 dark:bg-blue-950/60 text-[#2563EB]' : 'text-[#64748B]'}">
+                <button id="tab-live-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${activeTab === 'live' ? 'bg-red-50 dark:bg-red-950/60 text-[#DC2626]' : 'text-[#64748B]'}">
                   Live Stream (${liveMsgs.length})
                 </button>
                 <button id="tab-unrec-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${activeTab === 'unrecognized' ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-600' : 'text-[#64748B]'}">
@@ -257,7 +257,7 @@ window.IoTPages.mqtt = (() => {
                 liveMsgs.length ? liveMsgs.map(m => `
                   <div class="p-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700">
                     <div class="flex justify-between text-[11px] text-[#64748B] mb-1">
-                      <span class="font-mono text-[#2563EB]">${esc(m.topic)}</span>
+                      <span class="font-mono text-[#DC2626]">${esc(m.topic)}</span>
                       <span>${IoTState.formatTime(m.received_at)}</span>
                     </div>
                     <pre class="font-mono text-[11px] overflow-x-auto">${esc(typeof m.payload === 'string' ? m.payload : JSON.stringify(m.payload))}</pre>
@@ -406,7 +406,7 @@ window.IoTPages.mqtt = (() => {
         liveMsgs.length ? liveMsgs.map(m => `
           <div class="p-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700">
             <div class="flex justify-between text-[11px] text-[#64748B] mb-1">
-              <span class="font-mono text-[#2563EB]">${esc(m.topic)}</span>
+              <span class="font-mono text-[#DC2626]">${esc(m.topic)}</span>
               <span>${IoTState.formatTime(m.received_at)}</span>
             </div>
             <pre class="font-mono text-[11px] overflow-x-auto">${esc(typeof m.payload === 'string' ? m.payload : JSON.stringify(m.payload))}</pre>

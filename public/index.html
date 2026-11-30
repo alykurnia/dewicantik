@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoIoT Mapper — IoT Device Mapping & Management System</title>
+  <title>Dashboard KMTek — Simplifying IoT Implementation</title>
 
   <!-- Fonts: Inter, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
       theme: {
         extend: {
           colors: {
-            primary: '#2563EB',
+            primary: '#DC2626',
             bgbase: '#F8FAFC',
             surface: '#FFFFFF',
             txtprimary: '#0F172A',
@@ -52,35 +52,33 @@
 
   <link rel="stylesheet" href="/css/app.css" />
 </head>
-<body class="bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
+<body class="bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 font-sans antialiased selection:bg-red-600 selection:text-white">
 
   <!-- AUTH SCREEN (shown when unauthenticated) -->
   <div id="auth-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-[#F8FAFC] dark:bg-[#0B1120]">
     <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-2xl shadow-xl p-7">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center text-white shadow-sm">
-          <i data-lucide="map-pin" class="w-5 h-5"></i>
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="bg-white rounded-xl px-4 py-2 mb-3 border border-[#E2E8F0] shadow-2xs">
+          <img src="/assets/kmtek-logo.jpg" alt="KMTek Logo" class="h-14 w-auto object-contain mx-auto" />
         </div>
-        <div>
-          <h1 class="font-display font-bold text-lg text-[#0F172A] dark:text-white leading-tight">GeoIoT Mapper</h1>
-          <p class="text-xs text-[#64748B] dark:text-slate-400">IoT Device Mapping & Management System</p>
-        </div>
+        <h1 class="font-display font-bold text-lg text-[#0F172A] dark:text-white leading-tight">Dashboard KMTek</h1>
+        <p class="text-xs text-[#64748B] dark:text-slate-400">Simplifying IoT Implementation</p>
       </div>
 
       <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-1.5">Username</label>
           <input id="login-username" type="text" required autocomplete="username" placeholder="admin"
-            class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+            class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-1.5">Password</label>
           <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
-            class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+            class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
         </div>
         <div id="login-error" class="hidden text-xs text-[#DC2626] bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-lg px-3 py-2"></div>
         <button type="submit" id="login-submit-btn"
-          class="w-full py-2.5 px-4 bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm rounded-lg transition flex items-center justify-center gap-2">
+          class="w-full py-2.5 px-4 bg-[#DC2626] hover:bg-red-700 text-white font-semibold text-sm rounded-lg transition flex items-center justify-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i>
           <span>Sign In to Dashboard</span>
         </button>
@@ -90,17 +88,17 @@
         <p class="text-xs font-medium text-[#64748B] dark:text-slate-400 mb-2.5">Quick Demo Access (RBAC Roles):</p>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" data-demo-user="admin" data-demo-pass="admin123"
-            class="demo-login-btn px-2.5 py-2 text-xs font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:border-[#2563EB] hover:bg-blue-50/60 dark:hover:bg-slate-800 transition text-left">
+            class="demo-login-btn px-2.5 py-2 text-xs font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:border-[#DC2626] hover:bg-red-50/60 dark:hover:bg-slate-800 transition text-left">
             <div class="font-semibold text-[#0F172A] dark:text-white">Admin</div>
             <div class="text-[11px] text-[#64748B] font-mono">Full access</div>
           </button>
           <button type="button" data-demo-user="operator" data-demo-pass="operator123"
-            class="demo-login-btn px-2.5 py-2 text-xs font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:border-[#2563EB] hover:bg-blue-50/60 dark:hover:bg-slate-800 transition text-left">
+            class="demo-login-btn px-2.5 py-2 text-xs font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:border-[#DC2626] hover:bg-red-50/60 dark:hover:bg-slate-800 transition text-left">
             <div class="font-semibold text-[#0F172A] dark:text-white">Operator</div>
             <div class="text-[11px] text-[#64748B] font-mono">Manage IoT</div>
           </button>
           <button type="button" data-demo-user="viewer" data-demo-pass="viewer123"
-            class="demo-login-btn px-2.5 py-2 text-xs font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:border-[#2563EB] hover:bg-blue-50/60 dark:hover:bg-slate-800 transition text-left">
+            class="demo-login-btn px-2.5 py-2 text-xs font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:border-[#DC2626] hover:bg-red-50/60 dark:hover:bg-slate-800 transition text-left">
             <div class="font-semibold text-[#0F172A] dark:text-white">Viewer</div>
             <div class="text-[11px] text-[#64748B] font-mono">Read only</div>
           </button>
@@ -118,17 +116,17 @@
     <!-- SIDEBAR -->
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white dark:bg-slate-900 border-r border-[#E2E8F0] dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
       <!-- Brand -->
-      <div class="h-16 px-5 flex items-center justify-between border-b border-[#E2E8F0] dark:border-slate-800 shrink-0">
-        <a href="#overview" class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center text-white shadow-sm shrink-0">
-            <i data-lucide="radar" class="w-5 h-5"></i>
+      <div class="h-16 px-4 flex items-center justify-between border-b border-[#E2E8F0] dark:border-slate-800 shrink-0 bg-gradient-to-r from-[#DC2626] to-[#B91C1C] text-white">
+        <a href="#overview" class="flex items-center gap-2.5 min-w-0">
+          <div class="bg-white rounded-lg px-2 py-1 shadow-xs shrink-0">
+            <img src="/assets/kmtek-logo.jpg" alt="KMTek" class="h-7 w-auto object-contain" />
           </div>
           <div class="min-w-0">
-            <div id="brand-name" class="font-display font-bold text-[15px] text-[#0F172A] dark:text-white truncate">GeoIoT Mapper</div>
-            <div class="text-[11px] text-[#64748B] dark:text-slate-400">v1.0 • Map-Centric</div>
+            <div id="brand-name" class="font-display font-bold text-[14px] text-white truncate">Dashboard KMTek</div>
+            <div class="text-[10px] text-red-100 truncate">Simplifying IoT</div>
           </div>
         </a>
-        <button id="sidebar-close-btn" class="lg:hidden p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button id="sidebar-close-btn" class="lg:hidden p-1.5 rounded-lg text-red-100 hover:bg-red-800/50">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -186,14 +184,14 @@
           <div class="relative max-w-md w-full hidden sm:block">
             <i data-lucide="search" class="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input id="global-search-input" type="text" placeholder="Search Device ID, name, topic, or location..."
-              class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+              class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
             <div id="global-search-results" class="hidden absolute left-0 right-0 mt-1.5 bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-lg max-h-80 overflow-y-auto z-50"></div>
           </div>
         </div>
 
         <!-- Right Controls -->
         <div class="flex items-center gap-2 sm:gap-3">
-          <button id="topbar-add-device-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white shadow-sm transition">
+          <button id="topbar-add-device-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-[#DC2626] hover:bg-red-700 text-white shadow-sm transition">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Add Device</span>
           </button>
@@ -207,7 +205,7 @@
             <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-xl z-50 overflow-hidden">
               <div class="px-4 py-3 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Recent Activity</span>
-                <button id="notif-clear-btn" class="text-xs text-[#2563EB] hover:underline">Mark read</button>
+                <button id="notif-clear-btn" class="text-xs text-[#DC2626] hover:underline">Mark read</button>
               </div>
               <div id="notif-list" class="max-h-72 overflow-y-auto divide-y divide-[#E2E8F0] dark:divide-slate-800"></div>
             </div>
@@ -222,7 +220,7 @@
           <!-- User Profile Menu -->
           <div class="relative">
             <button id="user-menu-btn" class="flex items-center gap-2.5 pl-2 pr-2.5 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-              <div id="user-avatar" class="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/50 text-[#2563EB] dark:text-blue-300 font-bold text-xs flex items-center justify-center">A</div>
+              <div id="user-avatar" class="w-7 h-7 rounded-full bg-red-100 dark:bg-red-900/50 text-[#DC2626] dark:text-red-300 font-bold text-xs flex items-center justify-center">A</div>
               <div class="hidden md:block text-left">
                 <div id="user-display-name" class="text-xs font-semibold text-[#0F172A] dark:text-white leading-tight">Admin</div>
                 <div id="user-display-role" class="text-[10px] text-[#64748B] dark:text-slate-400">Administrator</div>

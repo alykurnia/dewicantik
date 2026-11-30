@@ -42,7 +42,7 @@ window.IoTPages.map = (() => {
               <span class="w-2.5 h-2.5 rounded-full ${sm.dotClass} shrink-0"></span>
               <span class="text-xs font-semibold text-[#0F172A] dark:text-white truncate">${esc(d.name)}</span>
             </div>
-            <div class="font-mono text-[11px] text-[#2563EB] dark:text-blue-400 mt-0.5">${esc(d.device_id)}</div>
+            <div class="font-mono text-[11px] text-[#DC2626] dark:text-red-400 mt-0.5">${esc(d.device_id)}</div>
             <div class="text-[11px] text-[#64748B] truncate mt-0.5">${esc(d.address || `${d.latitude.toFixed(4)}, ${d.longitude.toFixed(4)}`)}</div>
           </div>
           <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border shrink-0 ${sm.bgClass}">${sm.label}</span>
@@ -88,16 +88,16 @@ window.IoTPages.map = (() => {
                   <span class="hidden sm:inline">${overlayVisible ? 'Sembunyikan Legenda' : 'Tampilkan Legenda'}</span>
                 </button>
                 <button id="map-fit-btn" class="px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 shadow-md text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5 transition" title="Fit all markers">
-                  <i data-lucide="scan" class="w-3.5 h-3.5 text-[#2563EB]"></i>
+                  <i data-lucide="scan" class="w-3.5 h-3.5 text-[#DC2626]"></i>
                   <span class="hidden sm:inline">Fit All</span>
                 </button>
                 <div id="map-layer-toggle" class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 rounded-xl shadow-md p-1 flex items-center gap-1">
-                  <button type="button" data-layer="osm" class="map-layer-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${filters.layer === 'osm' ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">Peta</button>
-                  <button type="button" data-layer="satellite" class="map-layer-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${filters.layer === 'satellite' ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">Satelit</button>
-                  <button type="button" data-layer="carto" class="map-layer-btn hidden sm:inline-block px-2.5 py-1 rounded-lg text-xs font-semibold transition ${filters.layer === 'carto' ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">Vector</button>
+                  <button type="button" data-layer="osm" class="map-layer-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${filters.layer === 'osm' ? 'bg-[#DC2626] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">Peta</button>
+                  <button type="button" data-layer="satellite" class="map-layer-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${filters.layer === 'satellite' ? 'bg-[#DC2626] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">Satelit</button>
+                  <button type="button" data-layer="carto" class="map-layer-btn hidden sm:inline-block px-2.5 py-1 rounded-lg text-xs font-semibold transition ${filters.layer === 'carto' ? 'bg-[#DC2626] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">Vector</button>
                 </div>
                 <button id="map-toggle-panel-btn" class="hidden lg:inline-flex px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 shadow-md text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 items-center gap-1.5 transition">
-                  <i data-lucide="panel-right" class="w-3.5 h-3.5 text-[#2563EB]"></i>
+                  <i data-lucide="panel-right" class="w-3.5 h-3.5 text-[#DC2626]"></i>
                   <span>Device List</span>
                 </button>
               </div>
@@ -108,13 +108,13 @@ window.IoTPages.map = (() => {
               <div class="relative flex-1 min-w-[160px]">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2"></i>
                 <input id="map-device-search" type="text" value="${esc(filters.search)}" placeholder="Filter device ID, name..."
-                  class="w-full pl-8 pr-2.5 py-1.5 text-xs rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                  class="w-full pl-8 pr-2.5 py-1.5 text-xs rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
               </div>
 
               <div class="relative flex-1 min-w-[160px]">
                 <i data-lucide="compass" class="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2"></i>
                 <input id="map-location-search" type="text" placeholder="Search city / location (Enter)..."
-                  class="w-full pl-8 pr-2.5 py-1.5 text-xs rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                  class="w-full pl-8 pr-2.5 py-1.5 text-xs rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
               </div>
 
               <select id="map-cat-filter" class="px-2.5 py-1.5 text-xs rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800">
@@ -131,7 +131,7 @@ window.IoTPages.map = (() => {
               </select>
 
               <label class="inline-flex items-center gap-1.5 px-2 text-xs text-[#64748B] cursor-pointer select-none">
-                <input id="map-show-inactive" type="checkbox" ${filters.showInactive ? 'checked' : ''} class="rounded text-[#2563EB]" />
+                <input id="map-show-inactive" type="checkbox" ${filters.showInactive ? 'checked' : ''} class="rounded text-[#DC2626]" />
                 <span>Inactive</span>
               </label>
             </div>
@@ -143,7 +143,7 @@ window.IoTPages.map = (() => {
           <!-- Mobile Bottom Sheet Trigger & Drawer -->
           <div class="lg:hidden absolute bottom-3 left-3 right-16 z-[400]">
             <button id="mobile-sheet-toggle" class="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 shadow-lg flex items-center justify-between text-xs font-semibold">
-              <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#2563EB]"></i> Devices (${filtered.length})</span>
+              <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#DC2626]"></i> Devices (${filtered.length})</span>
               <i data-lucide="chevron-up" class="w-4 h-4"></i>
             </button>
           </div>
@@ -164,7 +164,7 @@ window.IoTPages.map = (() => {
               <p class="text-[11px] text-[#64748B]">Click a device to locate on map</p>
             </div>
             ${IoTState.canEdit() ? `
-              <button id="map-panel-add-btn" class="p-1.5 rounded-lg bg-[#2563EB] text-white hover:bg-blue-700 transition" title="Add Device">
+              <button id="map-panel-add-btn" class="p-1.5 rounded-lg bg-[#DC2626] text-white hover:bg-red-700 transition" title="Add Device">
                 <i data-lucide="plus" class="w-4 h-4"></i>
               </button>
             ` : ''}
@@ -254,7 +254,7 @@ window.IoTPages.map = (() => {
         mapInstance.setLayer(filters.layer);
         container.querySelectorAll('.map-layer-btn').forEach(b => {
           const active = b.getAttribute('data-layer') === filters.layer;
-          b.className = `map-layer-btn ${b.getAttribute('data-layer') === 'carto' ? 'hidden sm:inline-block ' : ''}px-2.5 py-1 rounded-lg text-xs font-semibold transition ${active ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+          b.className = `map-layer-btn ${b.getAttribute('data-layer') === 'carto' ? 'hidden sm:inline-block ' : ''}px-2.5 py-1 rounded-lg text-xs font-semibold transition ${active ? 'bg-[#DC2626] text-white shadow-xs' : 'text-[#64748B] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
         });
       });
     });

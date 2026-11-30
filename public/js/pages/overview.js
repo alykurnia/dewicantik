@@ -35,7 +35,7 @@ window.IoTPages.overview = (() => {
             <i data-lucide="clock" class="w-4 h-4"></i>
             <span>Last Updated: <strong id="ov-last-updated" class="font-mono text-[#0F172A] dark:text-white">${IoTState.formatTime(new Date().toISOString())}</strong></span>
             <a href="#map" class="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-[#0F172A] dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-              <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#2563EB]"></i>
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#DC2626]"></i>
               Open Full Map
             </a>
           </div>
@@ -46,7 +46,7 @@ window.IoTPages.overview = (() => {
           <div class="bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-xl p-4 shadow-2xs">
             <div class="flex items-center justify-between text-xs font-medium text-[#64748B] dark:text-slate-400 mb-2">
               <span>Total Devices</span>
-              <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] flex items-center justify-center"><i data-lucide="cpu" class="w-4 h-4"></i></span>
+              <span class="w-7 h-7 rounded-lg bg-red-50 dark:bg-red-950/60 text-[#DC2626] flex items-center justify-center"><i data-lucide="cpu" class="w-4 h-4"></i></span>
             </div>
             <div id="ov-stat-total" class="font-display font-bold text-2xl text-[#0F172A] dark:text-white">${total}</div>
             <div class="text-[11px] text-[#64748B] mt-1">${categories.length} categories configured</div>
@@ -95,7 +95,7 @@ window.IoTPages.overview = (() => {
           <div class="xl:col-span-2 bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs flex flex-col" style="isolation: isolate;">
             <div class="px-5 py-3.5 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <i data-lucide="globe" class="w-4 h-4 text-[#2563EB]"></i>
+                <i data-lucide="globe" class="w-4 h-4 text-[#DC2626]"></i>
                 <h2 class="font-display font-bold text-sm text-[#0F172A] dark:text-white">Live Device Map</h2>
               </div>
               <div class="flex items-center gap-2.5">
@@ -117,7 +117,7 @@ window.IoTPages.overview = (() => {
           <div class="bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs flex flex-col">
             <div class="px-5 py-3.5 border-b border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between">
               <h2 class="font-display font-bold text-sm text-[#0F172A] dark:text-white">Device Quick Access</h2>
-              <a href="#devices" class="text-xs font-semibold text-[#2563EB] hover:underline">View All</a>
+              <a href="#devices" class="text-xs font-semibold text-[#DC2626] hover:underline">View All</a>
             </div>
             <div class="flex-1 divide-y divide-[#E2E8F0] dark:divide-slate-800 max-h-[420px] overflow-y-auto">
               ${devices.length ? devices.slice(0, 8).map(d => {
@@ -154,7 +154,7 @@ window.IoTPages.overview = (() => {
                 ${catCounts.map(c => `
                   <div class="flex items-center justify-between text-xs px-3 py-2 rounded-lg bg-[#F8FAFC] dark:bg-slate-800/60">
                     <span class="font-medium text-[#0F172A] dark:text-slate-200">${esc(c.name)}</span>
-                    <span class="font-mono font-bold text-[#2563EB]">${c.count}</span>
+                    <span class="font-mono font-bold text-[#DC2626]">${c.count}</span>
                   </div>
                 `).join('')}
               </div>
@@ -168,7 +168,7 @@ window.IoTPages.overview = (() => {
             </div>
             <div class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
               ${activities.length ? activities.slice(0, 12).map(a => {
-                const badgeCol = a.severity === 'danger' ? 'bg-[#DC2626]' : a.severity === 'warning' ? 'bg-[#EAB308]' : 'bg-[#2563EB]';
+                const badgeCol = a.severity === 'danger' ? 'bg-[#DC2626]' : a.severity === 'warning' ? 'bg-[#EAB308]' : 'bg-[#DC2626]';
                 return `
                   <div class="flex items-start gap-3 text-xs p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-slate-800/50">
                     <span class="w-2 h-2 rounded-full ${badgeCol} mt-1.5 shrink-0"></span>
@@ -224,7 +224,7 @@ window.IoTPages.overview = (() => {
           labels: catCounts.map(c => c.name),
           datasets: [{
             data: catCounts.map(c => c.count),
-            backgroundColor: ['#2563EB', '#16A34A', '#0EA5E9', '#EAB308', '#8B5CF6', '#F97316', '#64748B'],
+            backgroundColor: ['#DC2626', '#16A34A', '#0EA5E9', '#EAB308', '#8B5CF6', '#F97316', '#64748B'],
             borderWidth: 0
           }]
         },

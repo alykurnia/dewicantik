@@ -1,6 +1,6 @@
-# GeoIoT Mapper — IoT Device Mapping & Management System
+# Dashboard KMTek — IoT Device Mapping & Management System
 
-Web application for managing, monitoring, and geographically visualizing IoT devices on an interactive map, built from the specification in `desain.md`.
+Web application for managing, monitoring, and geographically visualizing IoT devices on an interactive map (`Simplifying IoT Implementation`), built from the specification in `desain.md`.
 
 ## Features
 

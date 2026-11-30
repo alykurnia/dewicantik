@@ -264,7 +264,7 @@ window.IoTApp = (() => {
           <div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-[#E2E8F0] dark:border-slate-800 last:border-0 flex items-center justify-between gap-2 cursor-pointer global-search-hit" data-id="${esc(d.id)}">
             <div class="min-w-0">
               <div class="text-xs font-semibold text-[#0F172A] dark:text-white truncate">${esc(d.name)}</div>
-              <div class="font-mono text-[11px] text-[#2563EB]">${esc(d.device_id)}</div>
+              <div class="font-mono text-[11px] text-[#DC2626]">${esc(d.device_id)}</div>
             </div>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${sm.bgClass}">${sm.label}</span>
           </div>
