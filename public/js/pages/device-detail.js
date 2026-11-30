@@ -4,8 +4,10 @@ window.IoTPages = window.IoTPages || {};
 window.IoTPages.deviceDetail = (() => {
   let mapInstance = null;
   let telChart = null;
+  let currentDeviceId = null;
 
   async function render(container, deviceId) {
+    currentDeviceId = deviceId;
     const esc = IoTState.escapeHtml;
     container.innerHTML = `<div class="p-8 text-center text-sm text-[#64748B]">Loading device details...</div>`;
 
@@ -34,7 +36,7 @@ window.IoTPages.deviceDetail = (() => {
               <div class="flex flex-wrap items-center gap-3">
                 <h1 class="font-display font-bold text-2xl text-[#0F172A] dark:text-white">${esc(d.name)}</h1>
                 <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-blue-400 font-semibold">${esc(d.device_id)}</span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${sm.bgClass}">
+                <span id="detail-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${sm.bgClass}">
                   <span class="w-2 h-2 rounded-full ${sm.dotClass}"></span>
                   ${sm.label}
                 </span>
@@ -59,16 +61,14 @@ window.IoTPages.deviceDetail = (() => {
           </div>
 
           <!-- Latest Telemetry Metric Cards -->
-          ${metricEntries.length ? `
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              ${metricEntries.map(([k, v]) => `
-                <div class="bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-xl p-3.5">
-                  <div class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] truncate">${esc(k.replace(/_/g, ' '))}</div>
-                  <div class="font-display font-bold text-xl text-[#0F172A] dark:text-white mt-1 font-mono truncate">${esc(String(v))}</div>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
+          <div id="detail-metrics-grid" class="${metricEntries.length ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3' : 'hidden'}">
+            ${metricEntries.map(([k, v]) => `
+              <div class="bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-xl p-3.5">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] truncate">${esc(k.replace(/_/g, ' '))}</div>
+                <div class="font-display font-bold text-xl text-[#0F172A] dark:text-white mt-1 font-mono truncate">${esc(String(v))}</div>
+              </div>
+            `).join('')}
+          </div>
 
           <!-- Top Info Grid -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -92,7 +92,7 @@ window.IoTPages.deviceDetail = (() => {
               <div class="pt-4 border-t border-[#E2E8F0] dark:border-slate-800">
                 <h2 class="font-display font-bold text-sm text-[#0F172A] dark:text-white mb-3">Device Status & Activity</h2>
                 <dl class="space-y-2 text-xs">
-                  <div class="flex justify-between gap-2"><dt class="text-[#64748B]">Last Seen</dt><dd class="font-mono">${IoTState.formatDateTime(d.last_seen)}</dd></div>
+                  <div class="flex justify-between gap-2"><dt class="text-[#64748B]">Last Seen</dt><dd id="detail-last-seen" class="font-mono">${IoTState.formatDateTime(d.last_seen)}</dd></div>
                   <div class="flex justify-between gap-2"><dt class="text-[#64748B]">Created At</dt><dd class="font-mono">${IoTState.formatDateTime(d.created_at)}</dd></div>
                   <div class="flex justify-between gap-2"><dt class="text-[#64748B]">Updated At</dt><dd class="font-mono">${IoTState.formatDateTime(d.updated_at)}</dd></div>
                   <div class="flex justify-between gap-2"><dt class="text-[#64748B]">Last Config Change</dt><dd class="font-mono">${IoTState.formatDateTime(d.last_config_change)}</dd></div>
@@ -137,7 +137,7 @@ window.IoTPages.deviceDetail = (() => {
               </div>
               <div>
                 <div class="text-xs font-semibold text-[#64748B] mb-1.5">Last Received Payload (JSON)</div>
-                <pre class="p-3 rounded-xl bg-slate-950 text-emerald-400 font-mono text-[11px] overflow-x-auto max-h-40">${esc(d.last_payload ? JSON.stringify(d.last_payload, null, 2) : '// Waiting for telemetry')}</pre>
+                <pre id="detail-raw-payload" class="p-3 rounded-xl bg-slate-950 text-emerald-400 font-mono text-[11px] overflow-x-auto max-h-40">${esc(d.last_payload ? JSON.stringify(d.last_payload, null, 2) : '// Waiting for telemetry')}</pre>
               </div>
             </div>
           </div>
@@ -147,7 +147,7 @@ window.IoTPages.deviceDetail = (() => {
             <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-2xl p-5">
               <div class="flex items-center justify-between mb-4">
                 <h2 class="font-display font-bold text-sm text-[#0F172A] dark:text-white">Telemetry Trend</h2>
-                <span class="text-xs text-[#64748B]">Last ${telemetry.length} messages</span>
+                <span id="detail-telemetry-count" class="text-xs text-[#64748B]">Last ${telemetry.length} messages</span>
               </div>
               <div class="h-60">
                 <canvas id="detail-telemetry-chart"></canvas>
@@ -182,7 +182,7 @@ window.IoTPages.deviceDetail = (() => {
                     <th class="py-2.5 px-4">Payload</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[#E2E8F0] dark:divide-slate-800">
+                <tbody id="detail-telemetry-tbody" class="divide-y divide-[#E2E8F0] dark:divide-slate-800">
                   ${telemetry.length ? telemetry.map(t => `
                     <tr>
                       <td class="py-2.5 px-4 font-mono whitespace-nowrap">${IoTState.formatDateTime(t.received_at)}</td>
@@ -264,7 +264,7 @@ window.IoTPages.deviceDetail = (() => {
           await IoTApi.ingestMqtt(topic, sample);
           IoTState.showToast(`Simulated telemetry sent for ${d.device_id}`, 'success');
           await IoTState.refreshAll();
-          render(container, d.id);
+          await refreshDevices();
         } catch (err) {
           IoTState.showToast(err.message, 'error');
         }
@@ -275,10 +275,88 @@ window.IoTPages.deviceDetail = (() => {
     }
   }
 
+  async function refreshDevices() {
+    if (!currentDeviceId || IoTState.state.currentRoute !== 'devices') return;
+    const esc = IoTState.escapeHtml;
+    try {
+      const [devRes, telRes] = await Promise.all([
+        IoTApi.getDevice(currentDeviceId),
+        IoTApi.getTelemetry(currentDeviceId, 40)
+      ]);
+      const d = devRes.device;
+      const telemetry = telRes.telemetry || [];
+      const sm = IoTState.getStatusMeta(d.status);
+
+      const badge = document.getElementById('detail-status-badge');
+      if (badge) {
+        badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${sm.bgClass}`;
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full ${sm.dotClass}"></span>${sm.label}`;
+      }
+      const ls = document.getElementById('detail-last-seen');
+      if (ls) ls.textContent = IoTState.formatDateTime(d.last_seen);
+      const rawPre = document.getElementById('detail-raw-payload');
+      if (rawPre) rawPre.textContent = d.last_payload ? JSON.stringify(d.last_payload, null, 2) : '// Waiting for telemetry';
+      const cntEl = document.getElementById('detail-telemetry-count');
+      if (cntEl) cntEl.textContent = `Last ${telemetry.length} messages`;
+
+      const metricsGrid = document.getElementById('detail-metrics-grid');
+      if (metricsGrid) {
+        const entries = Object.entries(d.last_payload || {}).filter(([k]) => !['device_id', 'timestamp'].includes(k));
+        if (entries.length) {
+          metricsGrid.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3';
+          metricsGrid.innerHTML = entries.map(([k, v]) => `
+            <div class="bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-xl p-3.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] truncate">${esc(k.replace(/_/g, ' '))}</div>
+              <div class="font-display font-bold text-xl text-[#0F172A] dark:text-white mt-1 font-mono truncate">${esc(String(v))}</div>
+            </div>
+          `).join('');
+        }
+      }
+
+      const tbody = document.getElementById('detail-telemetry-tbody');
+      if (tbody) {
+        tbody.innerHTML = telemetry.length ? telemetry.map(t => `
+          <tr>
+            <td class="py-2.5 px-4 font-mono whitespace-nowrap">${IoTState.formatDateTime(t.received_at)}</td>
+            <td class="py-2.5 px-4 font-mono whitespace-nowrap text-[#64748B]">${IoTState.formatDateTime(t.device_timestamp)}</td>
+            <td class="py-2.5 px-4 font-mono text-[11px] text-[#0F172A] dark:text-slate-300">${esc(JSON.stringify(t.payload))}</td>
+          </tr>
+        `).join('') : `<tr><td colspan="3" class="py-8 text-center text-[#64748B]">No telemetry records yet.</td></tr>`;
+      }
+
+      if (mapInstance) mapInstance.setDevices([d]);
+
+      if (telChart && telemetry.length) {
+        const chronological = [...telemetry].reverse();
+        const numericKeys = new Set();
+        chronological.forEach(item => {
+          if (item.payload && typeof item.payload === 'object') {
+            Object.entries(item.payload).forEach(([k, v]) => {
+              if (typeof v === 'number' && !['device_id', 'timestamp'].includes(k)) numericKeys.add(k);
+            });
+          }
+        });
+        const keys = Array.from(numericKeys).slice(0, 4);
+        const colors = ['#2563EB', '#16A34A', '#EAB308', '#DC2626'];
+        telChart.data.labels = chronological.map(item => IoTState.formatTime(item.received_at));
+        telChart.data.datasets = keys.map((k, idx) => ({
+          label: k,
+          data: chronological.map(item => (item.payload && typeof item.payload[k] === 'number') ? item.payload[k] : null),
+          borderColor: colors[idx % colors.length],
+          backgroundColor: colors[idx % colors.length] + '22',
+          tension: 0.3,
+          fill: false
+        }));
+        telChart.update('none');
+      }
+    } catch {}
+  }
+
   function destroy() {
+    currentDeviceId = null;
     if (mapInstance) { mapInstance.destroy(); mapInstance = null; }
     if (telChart) { telChart.destroy(); telChart = null; }
   }
 
-  return { render, destroy };
+  return { render, destroy, refreshDevices };
 })();

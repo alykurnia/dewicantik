@@ -152,7 +152,7 @@ window.IoTApp = (() => {
       const badge = document.getElementById('sse-badge');
       if (badge) {
         badge.innerHTML = isOnline
-          ? `<span class="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span> Live`
+          ? `<span class="w-2 h-2 rounded-full bg-[#16A34A]"></span> Live`
           : `<span class="w-2 h-2 rounded-full bg-[#EAB308]"></span> Reconnecting`;
         badge.className = isOnline ? 'inline-flex items-center gap-1.5 font-medium text-[#16A34A]' : 'inline-flex items-center gap-1.5 font-medium text-[#EAB308]';
       }

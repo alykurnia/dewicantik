@@ -37,7 +37,7 @@ window.IoTMqttClient = (() => {
     if (!dot) return;
     const anyLive = Array.from(clients.values()).some(c => c && c.connected);
     const anyConnecting = Array.from(liveStates.values()).some(s => s === 'connecting');
-    dot.className = `ml-auto w-2 h-2 rounded-full ${anyLive ? 'bg-[#16A34A]' : anyConnecting ? 'bg-[#EAB308] animate-pulse' : 'bg-[#DC2626]'}`;
+    dot.className = `ml-auto w-2 h-2 rounded-full ${anyLive ? 'bg-[#16A34A]' : anyConnecting ? 'bg-[#EAB308]' : 'bg-[#DC2626]'}`;
   }
 
   function connectBroker(broker, silent = false) {
@@ -137,7 +137,9 @@ window.IoTMqttClient = (() => {
           if (res && res.device) {
             IoTState.showToast(`Data masuk: ${res.device.device_id} (${res.device.status})`, 'success');
           }
-          await IoTState.refreshAll();
+          if (!IoTState.state.sseConnected) {
+            await IoTState.refreshAll();
+          }
         } catch (err) {
           IoTState.showToast(`MQTT unrecognized on ${topic}`, 'warning');
           IoTState.notify('mqtt_message');

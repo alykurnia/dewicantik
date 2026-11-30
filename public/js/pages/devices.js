@@ -36,7 +36,17 @@ window.IoTPages.devices = (() => {
     return list;
   }
 
+  let lastContainer = null;
+  function refreshDevices() {
+    if (lastContainer && IoTState.state.currentRoute === 'devices') {
+      const activeId = document.activeElement && document.activeElement.id;
+      if (activeId === 'dev-search-input') return;
+      render(lastContainer);
+    }
+  }
+
   function render(container) {
+    lastContainer = container;
     const esc = IoTState.escapeHtml;
     const categories = IoTState.state.categories;
     const canEdit = IoTState.canEdit();
@@ -236,7 +246,9 @@ window.IoTPages.devices = (() => {
     }));
   }
 
-  function destroy() {}
+  function destroy() {
+    lastContainer = null;
+  }
 
-  return { render, destroy };
+  return { render, destroy, refreshDevices };
 })();

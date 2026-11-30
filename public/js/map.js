@@ -251,21 +251,49 @@ window.IoTMap = (() => {
     }
 
     function setDevices(devices) {
-      markerLayer.clearLayers();
-      markerMap.clear();
+      const nextIds = new Set();
       devices.forEach(dev => {
         const lat = Number(dev.latitude);
         const lng = Number(dev.longitude);
         if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
+        nextIds.add(dev.id);
 
-        const marker = L.marker([lat, lng], { icon: createStatusIcon(dev.status) });
-        marker.bindPopup(() => buildPopupHtml(dev), {
-          className: 'iot-leaflet-popup',
-          maxWidth: 300,
-          closeButton: false
-        });
-        markerLayer.addLayer(marker);
-        markerMap.set(dev.id, { marker, device: dev });
+        const existing = markerMap.get(dev.id);
+        if (existing) {
+          const prev = existing.device;
+          const prevLL = existing.marker.getLatLng();
+          if (Math.abs(prevLL.lat - lat) > 1e-7 || Math.abs(prevLL.lng - lng) > 1e-7) {
+            existing.marker.setLatLng([lat, lng]);
+          }
+          if (prev.status !== dev.status) {
+            existing.marker.setIcon(createStatusIcon(dev.status));
+          }
+          existing.device = dev;
+          if (existing.marker.isPopupOpen && existing.marker.isPopupOpen()) {
+            existing.marker.setPopupContent(buildPopupHtml(dev));
+          }
+        } else {
+          const marker = L.marker([lat, lng], { icon: createStatusIcon(dev.status) });
+          marker.bindPopup(() => {
+            const latest = markerMap.get(dev.id);
+            return buildPopupHtml(latest ? latest.device : dev);
+          }, {
+            className: 'iot-leaflet-popup',
+            maxWidth: 300,
+            closeButton: false
+          });
+          markerLayer.addLayer(marker);
+          markerMap.set(dev.id, { marker, device: dev });
+        }
+      });
+
+      // Remove markers no longer in filtered list
+      Array.from(markerMap.keys()).forEach(id => {
+        if (!nextIds.has(id)) {
+          const item = markerMap.get(id);
+          if (item) markerLayer.removeLayer(item.marker);
+          markerMap.delete(id);
+        }
       });
     }
 

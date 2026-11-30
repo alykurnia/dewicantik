@@ -138,7 +138,7 @@ window.IoTPages.mqtt = (() => {
               : isTrying
               ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-[#EAB308] border-amber-200 dark:border-amber-800'
               : 'bg-red-50 dark:bg-red-950/50 text-[#DC2626] border-red-200 dark:border-red-800';
-            const dotCls = isConn ? 'bg-[#16A34A] animate-pulse' : isTrying ? 'bg-[#EAB308] animate-pulse' : 'bg-[#DC2626]';
+            const dotCls = isConn ? 'bg-[#16A34A]' : isTrying ? 'bg-[#EAB308]' : 'bg-[#DC2626]';
             const label = isConn ? `WebSocket Live (${subTopics.length} topic)` : isTrying ? 'Connecting...' : 'Disconnected';
             return `
               <div class="bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
@@ -252,7 +252,7 @@ window.IoTPages.mqtt = (() => {
               ${activeTab === 'unrecognized' && unrec.length && canEdit ? `<button id="clear-unrec-btn" class="text-xs text-[#DC2626] hover:underline">Clear</button>` : ''}
             </div>
 
-            <div class="flex-1 max-h-80 overflow-y-auto p-4 space-y-2.5 text-xs">
+            <div id="mqtt-messages-list" class="flex-1 max-h-80 overflow-y-auto p-4 space-y-2.5 text-xs">
               ${activeTab === 'live' ? (
                 liveMsgs.length ? liveMsgs.map(m => `
                   <div class="p-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700">
@@ -390,10 +390,40 @@ window.IoTPages.mqtt = (() => {
 
   let lastContainer = null;
   function refreshLive() {
-    if (lastContainer && IoTState.state.currentRoute === 'mqtt') {
-      const activeEl = document.activeElement;
-      if (activeEl && (activeEl.id === 'sim-payload-input' || activeEl.id === 'sim-topic-input')) return;
-      render(lastContainer);
+    if (!lastContainer || IoTState.state.currentRoute !== 'mqtt') return;
+    const esc = IoTState.escapeHtml;
+    const liveMsgs = IoTState.state.liveMqttMessages;
+    const unrec = IoTState.state.unrecognized;
+
+    const liveBtn = document.getElementById('tab-live-btn');
+    const unrecBtn = document.getElementById('tab-unrec-btn');
+    if (liveBtn) liveBtn.textContent = `Live Stream (${liveMsgs.length})`;
+    if (unrecBtn) unrecBtn.textContent = `Unrecognized (${unrec.length})`;
+
+    const listEl = document.getElementById('mqtt-messages-list');
+    if (listEl) {
+      listEl.innerHTML = activeTab === 'live' ? (
+        liveMsgs.length ? liveMsgs.map(m => `
+          <div class="p-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700">
+            <div class="flex justify-between text-[11px] text-[#64748B] mb-1">
+              <span class="font-mono text-[#2563EB]">${esc(m.topic)}</span>
+              <span>${IoTState.formatTime(m.received_at)}</span>
+            </div>
+            <pre class="font-mono text-[11px] overflow-x-auto">${esc(typeof m.payload === 'string' ? m.payload : JSON.stringify(m.payload))}</pre>
+          </div>
+        `).join('') : `<div class="text-center text-[#64748B] py-10">No live WebSocket messages received yet. Click "Connect Live" on a WSS broker or use the Simulator.</div>`
+      ) : (
+        unrec.length ? unrec.map(m => `
+          <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+            <div class="flex justify-between text-[11px] text-amber-700 dark:text-amber-400 mb-1">
+              <span class="font-mono font-semibold">${esc(m.topic || '(no topic)')}</span>
+              <span>${IoTState.formatTime(m.received_at)}</span>
+            </div>
+            <div class="text-[11px] text-[#DC2626] mb-1">${esc(m.reason)}</div>
+            <pre class="font-mono text-[11px] overflow-x-auto">${esc(JSON.stringify(m.payload))}</pre>
+          </div>
+        `).join('') : `<div class="text-center text-[#64748B] py-10">No unrecognized MQTT messages logged.</div>`
+      );
     }
   }
 
@@ -401,5 +431,5 @@ window.IoTPages.mqtt = (() => {
     lastContainer = null;
   }
 
-  return { render, destroy, refreshLive };
+  return { render, destroy, refreshLive, refreshDevices: refreshLive };
 })();
