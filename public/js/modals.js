@@ -315,15 +315,20 @@ window.IoTModals = (() => {
       <div class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl border border-[#E2E8F0] dark:border-slate-800 shadow-2xl p-6">
           <div class="flex items-start gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/60 text-[#DC2626] flex items-center justify-center shrink-0">
-              <i data-lucide="trash-2" class="w-5 h-5"></i>
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="alert-triangle" class="w-5 h-5"></i>
             </div>
             <div>
-              <h3 class="font-display font-bold text-base text-[#0F172A] dark:text-white">Hapus Perangkat?</h3>
+              <h3 class="font-display font-bold text-base text-[#0F172A] dark:text-white">Apakah Anda yakin ingin menghapus device ini?</h3>
               <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">
-                Pilih apakah perangkat ingin dihapus permanen dari database atau hanya diarsipkan.
+                Periksa kembali identitas perangkat sebelum melanjutkan.
               </p>
             </div>
+          </div>
+
+          <div id="delete-warning-banner" class="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-xs text-[#DC2626] dark:text-red-300 flex items-start gap-2 mb-4">
+            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <span id="delete-warning-text"><strong>Peringatan:</strong> Menghapus permanen tidak dapat dibatalkan. Data perangkat, konfigurasi MQTT, dan seluruh histori telemetri akan hilang selamanya.</span>
           </div>
 
           <div class="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 mb-4 text-xs space-y-1">
@@ -337,7 +342,7 @@ window.IoTModals = (() => {
             </div>
           </div>
 
-          <div class="space-y-2 mb-5 text-xs">
+          <div class="space-y-2 mb-4 text-xs">
             <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition border-red-300 dark:border-red-900 bg-red-50/50 dark:bg-red-950/20">
               <input type="radio" name="delete-mode" value="permanent" checked class="mt-0.5 text-[#DC2626]" />
               <div>
@@ -356,9 +361,14 @@ window.IoTModals = (() => {
             ` : ''}
           </div>
 
+          <label id="delete-sure-wrap" class="flex items-center gap-2.5 p-2.5 mb-5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-[#E2E8F0] dark:border-slate-700 text-xs cursor-pointer select-none">
+            <input id="delete-sure-checkbox" type="checkbox" class="w-4 h-4 rounded text-[#DC2626] focus:ring-[#DC2626]" />
+            <span class="font-medium text-[#0F172A] dark:text-slate-200">Ya, saya yakin ingin menghapus perangkat ini secara permanen</span>
+          </label>
+
           <div class="flex items-center justify-end gap-2.5">
-            <button id="archive-cancel-btn" class="px-4 py-2 text-sm font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Batal</button>
-            <button id="archive-confirm-btn" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#DC2626] hover:bg-red-700 text-white">Hapus Permanen</button>
+            <button id="archive-cancel-btn" class="px-4 py-2 text-sm font-medium rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Tidak, Batal</button>
+            <button id="archive-confirm-btn" disabled class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#DC2626] hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition">Ya, Hapus Permanen</button>
           </div>
         </div>
       </div>
@@ -366,10 +376,33 @@ window.IoTModals = (() => {
     if (window.lucide) lucide.createIcons({ nodes: [root] });
 
     const confirmBtn = document.getElementById('archive-confirm-btn');
+    const sureWrap = document.getElementById('delete-sure-wrap');
+    const sureChk = document.getElementById('delete-sure-checkbox');
+    const warnBanner = document.getElementById('delete-warning-banner');
+    const warnText = document.getElementById('delete-warning-text');
+
+    function syncConfirmUi() {
+      const isPerm = selectedMode === 'permanent';
+      if (isPerm) {
+        warnBanner.className = 'p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-xs text-[#DC2626] dark:text-red-300 flex items-start gap-2 mb-4';
+        warnText.innerHTML = '<strong>Peringatan:</strong> Menghapus permanen tidak dapat dibatalkan. Data perangkat, konfigurasi MQTT, dan seluruh histori telemetri akan hilang selamanya.';
+        sureWrap.classList.remove('hidden');
+        confirmBtn.textContent = 'Ya, Hapus Permanen';
+        confirmBtn.disabled = !sureChk.checked;
+      } else {
+        warnBanner.className = 'p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2 mb-4';
+        warnText.innerHTML = '<strong>Perhatian:</strong> Perangkat akan dihapus dari daftar aktif dan peta, namun histori telemetri tetap aman tersimpan.';
+        sureWrap.classList.add('hidden');
+        confirmBtn.textContent = 'Ya, Arsipkan';
+        confirmBtn.disabled = false;
+      }
+    }
+
+    sureChk.addEventListener('change', syncConfirmUi);
     root.querySelectorAll('input[name="delete-mode"]').forEach(radio => {
       radio.addEventListener('change', (e) => {
         selectedMode = e.target.value;
-        confirmBtn.textContent = selectedMode === 'permanent' ? 'Hapus Permanen' : 'Arsipkan Perangkat';
+        syncConfirmUi();
       });
     });
 
