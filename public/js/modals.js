@@ -117,7 +117,7 @@ window.IoTModals = (() => {
                     class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
                 </div>
               </div>
-              <div id="picker-map-container" class="w-full h-56 rounded-xl border border-[#E2E8F0] dark:border-slate-700 overflow-hidden z-10"></div>
+              <div id="picker-map-container" class="w-full h-56 rounded-xl border border-[#E2E8F0] dark:border-slate-700 overflow-hidden z-10" style="width: 100%; height: 240px;"></div>
             </div>
 
             <!-- Section C: MQTT Configuration -->
@@ -186,6 +186,12 @@ window.IoTModals = (() => {
     lngInput.addEventListener('change', syncMarkerFromInputs);
 
     setTimeout(() => pickerMap.invalidateSize(), 150);
+    setTimeout(() => pickerMap.invalidateSize(), 350);
+    let pickerRO = null;
+    if (typeof ResizeObserver !== 'undefined' && pickerEl) {
+      pickerRO = new ResizeObserver(() => { try { pickerMap.invalidateSize({ animate: false }); } catch {} });
+      pickerRO.observe(pickerEl);
+    }
 
     // Topics dynamic list
     const topicsListEl = document.getElementById('topics-list');
@@ -231,6 +237,7 @@ window.IoTModals = (() => {
     document.getElementById('add-topic-row-btn').addEventListener('click', () => addTopicRow({ broker_id: brokers[0]?.id || '' }));
 
     const cleanupAndClose = () => {
+      if (pickerRO) { try { pickerRO.disconnect(); } catch {} }
       try { pickerMap.remove(); } catch {}
       closeModal();
     };

@@ -137,9 +137,13 @@ window.IoTApp = (() => {
           await IoTState.refreshAll();
           const syncEl = document.getElementById('sidebar-last-sync');
           if (syncEl) syncEl.textContent = `Synced ${IoTState.formatTime(new Date().toISOString())}`;
-          // Re-render current page smoothly if not editing inside modal
+          // Re-render current page smoothly without destroying active map if supported
           if (!document.getElementById('modal-root').innerHTML.trim()) {
-            renderCurrentRoute();
+            if (currentPageModule && currentPageModule.refreshDevices) {
+              currentPageModule.refreshDevices();
+            } else {
+              renderCurrentRoute();
+            }
           }
         } catch {}
       }

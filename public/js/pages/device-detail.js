@@ -116,7 +116,7 @@ window.IoTPages.deviceDetail = (() => {
                 </div>
                 <div class="text-xs text-[#64748B]">${esc(d.address || 'No street address specified')}</div>
               </div>
-              <div id="detail-map-preview" class="flex-1 min-h-[230px] z-10 border-t border-[#E2E8F0] dark:border-slate-800"></div>
+              <div id="detail-map-preview" class="flex-1 min-h-[250px] z-10 border-t border-[#E2E8F0] dark:border-slate-800" style="width: 100%; min-height: 250px;"></div>
             </div>
 
             <!-- MQTT Configuration & Latest Raw Payload -->

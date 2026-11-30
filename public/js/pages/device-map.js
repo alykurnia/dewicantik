@@ -62,9 +62,9 @@ window.IoTPages.map = (() => {
     const unknown = filtered.filter(d => d.status === 'Unknown').length;
 
     container.innerHTML = `
-      <div class="relative w-full h-[calc(100vh-4rem)] flex overflow-hidden">
+      <div class="relative w-full h-[calc(100vh-4rem)] flex overflow-hidden" style="height: calc(100vh - 4rem); min-height: 500px;">
         <!-- Main Map Area -->
-        <div class="relative flex-1 h-full flex flex-col">
+        <div class="relative flex-1 h-full flex flex-col" style="min-width: 0; min-height: 420px;">
           <!-- Top Map Controls & Mini Stats Overlay -->
           <div class="absolute top-3 left-3 right-3 z-[400] flex flex-col gap-2 pointer-events-none">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -133,10 +133,10 @@ window.IoTPages.map = (() => {
           </div>
 
           <!-- Full Leaflet Canvas -->
-          <div id="full-device-map" class="w-full h-full z-10"></div>
+          <div id="full-device-map" class="w-full h-full z-10" style="width: 100%; height: 100%;"></div>
 
           <!-- Mobile Bottom Sheet Trigger & Drawer -->
-          <div class="lg:hidden absolute bottom-3 left-3 right-3 z-[400]">
+          <div class="lg:hidden absolute bottom-3 left-3 right-16 z-[400]">
             <button id="mobile-sheet-toggle" class="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 shadow-lg flex items-center justify-between text-xs font-semibold">
               <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#2563EB]"></i> Devices (${filtered.length})</span>
               <i data-lucide="chevron-up" class="w-4 h-4"></i>
@@ -172,9 +172,9 @@ window.IoTPages.map = (() => {
     if (window.lucide) lucide.createIcons({ nodes: [container] });
 
     const mapEl = document.getElementById('full-device-map');
-    mapInstance = IoTMap.createDeviceMap(mapEl, { layer: filters.layer });
+    mapInstance = IoTMap.createDeviceMap(mapEl, { layer: filters.layer, zoomControl: 'bottomright' });
     mapInstance.setDevices(filtered);
-    if (filtered.length) setTimeout(() => mapInstance.fitAll(), 120);
+    if (filtered.length) setTimeout(() => mapInstance.fitAll(), 260);
 
     const updateViewInfo = () => {
       const infoEl = document.getElementById('map-view-info');
@@ -266,6 +266,11 @@ window.IoTPages.map = (() => {
     const addBtn = document.getElementById('map-panel-add-btn');
     if (addBtn) addBtn.addEventListener('click', () => IoTModals.openDeviceModal());
 
+    function refreshDevices() {
+      if (!mapInstance) return;
+      applyFilterUpdates();
+    }
+
     // Mobile sheet
     document.getElementById('mobile-sheet-toggle').addEventListener('click', () => {
       document.getElementById('mobile-bottom-sheet').classList.remove('translate-y-full');
@@ -273,17 +278,25 @@ window.IoTPages.map = (() => {
     document.getElementById('mobile-sheet-close').addEventListener('click', () => {
       document.getElementById('mobile-bottom-sheet').classList.add('translate-y-full');
     });
+
+    currentRefreshFn = refreshDevices;
+  }
+
+  let currentRefreshFn = null;
+  function refreshDevices() {
+    if (currentRefreshFn) currentRefreshFn();
   }
 
   function focusDeviceOnLoad(deviceId) {
     setTimeout(() => {
       if (mapInstance) mapInstance.focusDevice(deviceId);
-    }, 250);
+    }, 320);
   }
 
   function destroy() {
+    currentRefreshFn = null;
     if (mapInstance) { mapInstance.destroy(); mapInstance = null; }
   }
 
-  return { render, destroy, focusDeviceOnLoad };
+  return { render, destroy, focusDeviceOnLoad, refreshDevices };
 })();

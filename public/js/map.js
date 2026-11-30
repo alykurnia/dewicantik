@@ -9,6 +9,7 @@ window.IoTMap = (() => {
       });
       const labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 19,
+        maxNativeZoom: 16,
         opacity: 0.85
       });
       return L.layerGroup([imagery, labels]);
@@ -180,9 +181,22 @@ window.IoTMap = (() => {
     const map = L.map(containerEl, {
       center,
       zoom,
-      zoomControl: options.zoomControl !== false
+      zoomControl: options.zoomControl === true || options.zoomControl === undefined
     });
+    if (options.zoomControl === 'bottomright') {
+      L.control.zoom({ position: 'bottomright' }).addTo(map);
+    }
     activeMapInstances.push(map);
+
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== 'undefined' && containerEl) {
+      resizeObserver = new ResizeObserver(() => {
+        try { map.invalidateSize({ animate: false }); } catch {}
+      });
+      resizeObserver.observe(containerEl);
+    }
+    requestAnimationFrame(() => { try { map.invalidateSize({ animate: false }); } catch {} });
+    setTimeout(() => { try { map.invalidateSize({ animate: false }); } catch {} }, 220);
 
     let tileLayer = getTileLayer(currentLayerKey).addTo(map);
     const applyDarkTileClass = () => {
@@ -256,6 +270,8 @@ window.IoTMap = (() => {
     }
 
     function fitAll() {
+      try { map.invalidateSize({ animate: false }); } catch {}
+      if (!containerEl || containerEl.clientWidth === 0 || containerEl.clientHeight === 0) return;
       const markers = Array.from(markerMap.values()).map(m => m.marker);
       if (!markers.length) return;
       const group = L.featureGroup(markers);
@@ -279,6 +295,10 @@ window.IoTMap = (() => {
     }
 
     function destroy() {
+      if (resizeObserver) {
+        try { resizeObserver.disconnect(); } catch {}
+        resizeObserver = null;
+      }
       activeMapInstances = activeMapInstances.filter(m => m !== map);
       map.remove();
     }

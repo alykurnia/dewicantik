@@ -105,7 +105,7 @@ window.IoTPages.overview = (() => {
                 <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#64748B]"></span>Unknown</span>
               </div>
             </div>
-            <div id="overview-map" class="w-full h-[420px] z-10"></div>
+            <div id="overview-map" class="w-full h-[420px] z-10" style="width: 100%; height: 420px;"></div>
           </div>
 
           <!-- Right Column: Quick Device Access -->
@@ -187,7 +187,7 @@ window.IoTPages.overview = (() => {
     const activeDevices = devices.filter(d => d.is_active);
     mapInstance = IoTMap.createDeviceMap(mapEl, { zoom: 5, showLayerToggle: true });
     mapInstance.setDevices(activeDevices);
-    if (activeDevices.length) setTimeout(() => mapInstance.fitAll(), 120);
+    if (activeDevices.length) setTimeout(() => mapInstance.fitAll(), 260);
 
     // Quick access clicks focus marker on preview map
     container.querySelectorAll('.overview-dev-item').forEach(el => {
@@ -223,10 +223,16 @@ window.IoTPages.overview = (() => {
     }
   }
 
+  function refreshDevices() {
+    if (!mapInstance) return;
+    const activeDevices = IoTState.state.devices.filter(d => d.is_active);
+    mapInstance.setDevices(activeDevices);
+  }
+
   function destroy() {
     if (mapInstance) { mapInstance.destroy(); mapInstance = null; }
     if (catChart) { catChart.destroy(); catChart = null; }
   }
 
-  return { render, destroy };
+  return { render, destroy, refreshDevices };
 })();

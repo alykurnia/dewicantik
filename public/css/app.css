@@ -31,6 +31,37 @@
   color: #60A5FA;
 }
 
+/* Leaflet + Tailwind Preflight safeguards & guaranteed map heights */
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 10;
+}
+.leaflet-container img,
+.leaflet-container img.leaflet-tile,
+.leaflet-container img.leaflet-marker-icon,
+.leaflet-container img.leaflet-marker-shadow {
+  max-width: none !important;
+  max-height: none !important;
+}
+#overview-map {
+  width: 100%;
+  height: 420px;
+}
+#full-device-map {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+}
+#detail-map-preview {
+  width: 100%;
+  min-height: 250px;
+  height: 250px;
+}
+#picker-map-container {
+  width: 100%;
+  height: 240px;
+}
+
 /* Custom Leaflet Marker Pins */
 .iot-marker-wrapper {
   background: transparent;
