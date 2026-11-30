@@ -1,0 +1,9 @@
+# Runtime database (auto-seeded on startup by server.ps1)
+data/db.json
+data/*.json
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

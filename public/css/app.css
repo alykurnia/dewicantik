@@ -1,0 +1,136 @@
+/* Custom styles for GeoIoT Mapper */
+:root {
+  --color-primary: #2563EB;
+  --color-success: #16A34A;
+  --color-warning: #EAB308;
+  --color-danger: #DC2626;
+  --color-unknown: #64748B;
+}
+
+.nav-link {
+  color: #64748B;
+}
+.dark .nav-link {
+  color: #94A3B8;
+}
+.nav-link:hover {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+.dark .nav-link:hover {
+  background-color: #1E293B;
+  color: #F8FAFC;
+}
+.nav-link.active {
+  background-color: #EFF6FF;
+  color: #2563EB;
+  font-weight: 600;
+}
+.dark .nav-link.active {
+  background-color: rgba(37, 99, 235, 0.16);
+  color: #60A5FA;
+}
+
+/* Custom Leaflet Marker Pins */
+.iot-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+.iot-marker-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.28);
+  transition: transform 0.15s ease;
+}
+.iot-marker-pin:hover {
+  transform: rotate(-45deg) scale(1.12);
+}
+.iot-marker-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  transform: rotate(45deg);
+}
+.iot-marker-online { background-color: #16A34A; }
+.iot-marker-offline { background-color: #DC2626; }
+.iot-marker-warning { background-color: #EAB308; }
+.iot-marker-unknown { background-color: #64748B; }
+
+.iot-marker-pulse {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  top: -2px;
+  left: -2px;
+  border-radius: 9999px;
+  background: rgba(22, 163, 74, 0.35);
+  animation: iotPulse 2.2s infinite;
+  pointer-events: none;
+}
+@keyframes iotPulse {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  70% { transform: scale(1.65); opacity: 0; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* Leaflet Popup clean card overrides */
+.iot-leaflet-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.18);
+  background: #FFFFFF;
+  color: #0F172A;
+}
+.dark .iot-leaflet-popup .leaflet-popup-content-wrapper {
+  background: #0F172A;
+  color: #F8FAFC;
+  border-color: #334155;
+}
+.iot-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: 280px !important;
+}
+.iot-leaflet-popup .leaflet-popup-tip {
+  background: #FFFFFF;
+}
+.dark .iot-leaflet-popup .leaflet-popup-tip {
+  background: #0F172A;
+}
+.iot-leaflet-popup a.leaflet-popup-close-button {
+  display: none;
+}
+
+/* Dark mode map tile subtle filter when using OSM */
+.dark .leaflet-tile-pane.osm-dark-filter {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Mobile bottom sheet animation */
+.bottom-sheet {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
