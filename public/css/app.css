@@ -25,12 +25,10 @@
   background-color: #FEF2F2;
   color: #DC2626;
   font-weight: 600;
-  border-left: 3px solid #DC2626;
 }
 .dark .nav-link.active {
-  background-color: rgba(220, 38, 38, 0.18);
+  background-color: rgba(220, 38, 38, 0.16);
   color: #F87171;
-  border-left: 3px solid #EF4444;
 }
 
 /* Leaflet + Tailwind Preflight safeguards & guaranteed map heights */

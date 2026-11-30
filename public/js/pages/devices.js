@@ -143,9 +143,6 @@ window.IoTPages.devices = (() => {
                           <button type="button" class="dev-view-btn p-1.5 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-red-50 dark:hover:bg-slate-800" data-id="${esc(d.id)}" title="View Details">
                             <i data-lucide="eye" class="w-4 h-4"></i>
                           </button>
-                          <button type="button" class="dev-map-btn p-1.5 rounded-lg text-[#64748B] hover:text-[#16A34A] hover:bg-emerald-50 dark:hover:bg-slate-800" data-id="${esc(d.id)}" title="View on Map">
-                            <i data-lucide="map-pin" class="w-4 h-4"></i>
-                          </button>
                           ${canEdit ? `
                             <button type="button" class="dev-edit-btn p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800" data-id="${esc(d.id)}" title="Edit">
                               <i data-lucide="pencil" class="w-4 h-4"></i>
@@ -188,7 +185,6 @@ window.IoTPages.devices = (() => {
                 </div>
                 <div class="pt-2 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center gap-2">
                   <button type="button" class="dev-view-btn flex-1 py-1.5 text-xs font-semibold rounded-lg bg-[#DC2626] text-white" data-id="${esc(d.id)}">Details</button>
-                  <button type="button" class="dev-map-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E8F0] dark:border-slate-700" data-id="${esc(d.id)}">Map</button>
                   ${canEdit ? `
                     <button type="button" class="dev-edit-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E8F0] dark:border-slate-700" data-id="${esc(d.id)}">Edit</button>
                     <button type="button" class="dev-del-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg text-[#DC2626] border border-red-200 dark:border-red-900" data-id="${esc(d.id)}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
@@ -232,10 +228,6 @@ window.IoTPages.devices = (() => {
 
     container.querySelectorAll('.dev-view-btn').forEach(btn => btn.addEventListener('click', () => {
       window.location.hash = `#devices/${btn.getAttribute('data-id')}`;
-    }));
-    container.querySelectorAll('.dev-map-btn').forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-id');
-      window.location.hash = `#map?focus=${encodeURIComponent(id)}`;
     }));
     container.querySelectorAll('.dev-edit-btn').forEach(btn => btn.addEventListener('click', () => {
       IoTModals.openDeviceModal(btn.getAttribute('data-id'));

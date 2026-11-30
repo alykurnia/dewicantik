@@ -43,9 +43,6 @@ window.IoTPages.deviceDetail = (() => {
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <a href="#map?focus=${esc(d.id)}" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#16A34A]"></i> Locate on Map
-              </a>
               ${canEdit ? `
                 <button id="detail-sim-btn" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5">
                   <i data-lucide="zap" class="w-3.5 h-3.5 text-[#EAB308]"></i> Send Test Telemetry

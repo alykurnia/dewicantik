@@ -34,10 +34,6 @@ window.IoTPages.overview = (() => {
           <div class="flex items-center gap-2.5 text-xs text-[#64748B] dark:text-slate-400">
             <i data-lucide="clock" class="w-4 h-4"></i>
             <span>Last Updated: <strong id="ov-last-updated" class="font-mono text-[#0F172A] dark:text-white">${IoTState.formatTime(new Date().toISOString())}</strong></span>
-            <a href="#map" class="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-[#0F172A] dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-              <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#DC2626]"></i>
-              Open Full Map
-            </a>
           </div>
         </div>
 

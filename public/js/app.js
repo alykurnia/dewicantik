@@ -84,13 +84,7 @@ window.IoTApp = (() => {
     IoTState.state.currentRoute = route;
     IoTState.state.selectedDeviceId = param;
 
-    if (route === 'map') {
-      setActiveNav('map');
-      currentPageModule = IoTPages.map;
-      currentPageModule.render(main);
-      const focusId = query.get('focus');
-      if (focusId) currentPageModule.focusDeviceOnLoad(focusId);
-    } else if (route === 'devices' && param) {
+    if (route === 'devices' && param) {
       setActiveNav('devices');
       currentPageModule = IoTPages.deviceDetail;
       await currentPageModule.render(main, param);
